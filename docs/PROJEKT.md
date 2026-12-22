@@ -37,31 +37,15 @@ Jedes Paket braucht einen eigenen Auftrag. Der Hauptagent koordiniert nach den
 
 ## Lokale Prüfung ab Projektwurzel
 
-Die folgenden Anwendungsbefehle sind aus dem Bestand abgeleitet und bei der Einrichtung
-ungeprüft. Nur in einem dafür beauftragten Lauf verwenden. Details und weitere Bereiche
-stehen in der [Teststrategie](../knowledge/wiki/testing/strategy.md).
-
 1. Für Dokumentation mit Python 3 `python3 scripts/check-knowledge.py` ausführen.
-   Zusätzlich alle relativen Links der fünf Kerndokumente, neue Dateien und beide
-   Git-Diffs einschließlich Leerzeichen prüfen. Erfolg bedeutet erreichbare Ziele,
-   konsistente Aussagen und ausschließlich beauftragte Änderungen.
-2. Für P1 in einer frischen isolierten Kopie ohne lokale Zugangsdaten Node 22 wie im
-   Pages-Workflow und npm verwenden. Nach Installationsfreigabe mit
-   `npm --prefix web-admin ci` aus dem Lockfile installieren. Das ersetzt dort
-   vorhandene Abhängigkeiten. Versionen und öffentliche Testkonfiguration festhalten.
-3. Für Erfassung zuerst `npm --prefix web-admin run test:score`, dann bei Webänderungen
-   `npm --prefix web-admin run check`. Erwartet werden die vorgesehenen Node-Tests,
-   erfolgreicher TypeScript-Check und ein frisches Vite-Bundle in `web-admin/dist`.
-4. Für den simulierten Browserlauf vor dem Build `VITE_SUPABASE_URL=https://example.supabase.co`
-   und `VITE_SUPABASE_ANON_KEY=synthetic-test` setzen. Mit verfügbarem Playwright und Chromium
-   `npm --prefix web-admin run preview` starten, Port 4173 auf Loopback prüfen und separat
-   `node scripts/test-score-browser.mjs` ausführen. Nur den eigenen Server danach stoppen.
-   Erwartet werden erfüllte Assertions ohne echte Supabase-Anfragen.
-5. Für Rechte und Synchronisation die Migrationen in einer leeren lokalen Supabase-Instanz
-   anwenden. SQL-Runner und Voraussetzungen in P1 klären. Die Suiten
-   [Speicherung](../supabase/tests/reliable_score_operations.sql) und
-   [Rechte](../supabase/tests/function_privileges.sql) sowie die betroffenen Endpunkte
-   gegen synthetische Rollen prüfen. Simulierte Antworten allein reichen hierfür nicht.
+   Zusätzlich relative Links der Kerndokumente, neue Dateien und beide Git-Diffs prüfen.
+2. Für den reproduzierbaren Webvergleich der [P1-Anleitung](web-reference.md) folgen.
+   `python3 scripts/check-web-reference.py` führt zwei isolierte Installationen und
+   vollständige Webprüfungen durch. Für Erfassungsänderungen ergänzend die dort
+   beschriebene Browseroption nutzen. Gezielt bei bereits eingerichteten Abhängigkeiten
+   mit `npm --prefix web-admin run test:score` beginnen.
+3. Für Rechte und Synchronisation die [SQL- und Integrationsprüfungen](../knowledge/wiki/testing/strategy.md)
+   auf einer isolierten lokalen Instanz ergänzen. Simulierte Antworten allein reichen hierfür nicht.
 
 Je Lauf Datum, Revision samt lokalen Abweichungen, Umgebung, Befehl, Exitcode,
 erwartete und ausgeführte Fälle, Auslassungen und Berichtsalter prüfen und unter

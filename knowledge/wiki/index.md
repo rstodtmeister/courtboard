@@ -28,4 +28,6 @@ Stand des Quellenabgleichs: 17.09.2026, HEAD `0fa17d3` und lokale Wissensdateien
 [Technische Grundlage](../../docs/ARCHITEKTUR.md) · [Risiken](../../docs/RISIKEN.md) ·
 [Historie](../../docs/HISTORIE.md)
 
-Die Planung vom 22.12.2026 ergänzt den Quellenabgleich der Fachseiten.
+[P1 lokal ausführen](../../docs/web-reference.md) · [P1-Testbericht](../../docs/reports/web-reference-2026-12-22.md)
+
+Die Planung und der lokale Webvergleich vom 22.12.2026 ergänzen den Quellenabgleich der Fachseiten.

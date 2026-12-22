@@ -167,3 +167,9 @@ Neue Einträge anhängen; frühere Ereignisse nicht nachträglich umdeuten.
 
 [Arbeitsregeln](../../AGENTS.md) ergänzt und [Webplanung](../../docs/PROJEKT.md)
 im Index verlinkt. [Prüfumfang](../../docs/HISTORIE.md) auf Dokumentation begrenzt.
+
+## 2026-12-22 · P1
+
+[Lokale Webreferenz](../../docs/web-reference.md) und [Testnachweis](testing/evidence.md)
+ergänzt. Der [Bericht](../../docs/reports/web-reference-2026-12-22.md) trennt die
+lokalen Ergebnisse von offenen SQL- und Integrationsprüfungen. Keine Live-Aktion.

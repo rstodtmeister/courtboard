@@ -73,6 +73,8 @@ try{
  await page.getByRole('button',{name:'Ergebnis speichern',exact:true}).click();
  await page.waitForFunction(id=>JSON.parse(localStorage.getItem('courtboard.outbox.v2.'+id))?.pending.length===1,game.id);
  await page.reload({waitUntil:'domcontentloaded'});
+ // The outbox survives reload and can be read before React mounts the form.
+ await page.locator('.score-form[inert]').waitFor({state:'attached'});
  await page.waitForFunction(id=>JSON.parse(localStorage.getItem('courtboard.outbox.v2.'+id))?.pending.length===1,game.id);
  assert.equal(await page.locator('.score-form[inert]').count(),1);
  assert.equal(await page.getByRole('heading',{name:'Spiel abgeschlossen'}).count(),0);

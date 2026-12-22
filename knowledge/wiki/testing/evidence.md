@@ -1,11 +1,18 @@
 ---
 title: Testnachweise
-updated: 2026-09-19
+updated: 2026-12-22
 status: historical-report
-source_commit: 0fa17d309b986079df46f12883f9996d7c3af467
+source_commit: afa3673d123ad7bc3fc25eec54a78d698dbd0de2
 ---
 
 # Testnachweise
+
+## 22.12.2026 · P1
+
+[Lokaler P1-Bericht](../../../docs/reports/web-reference-2026-12-22.md) mit
+Werkzeugversionen, Testgruppen, Buildvergleich und Grenzen. Der Quellen-Commit
+bezeichnet die Basis vor den lokalen P1-Änderungen.
+[Ausführung](../../../docs/web-reference.md) mit synthetischen Testwerten.
 
 ## Historische Nachweise
 
@@ -15,7 +22,6 @@ source_commit: 0fa17d309b986079df46f12883f9996d7c3af467
 | 11.09.2026 | Spielprotokolle | Node, PGlite, Mock-Chromium, isolierte gehostete Fixture | Prüfungen bestanden; keine doppelten Abschlussereignisse | Im Bericht nicht eindeutig angegeben |
 
 Das sind Aussagen der vorhandenen Berichte, keine in dieser Wiki-Einrichtung wiederholten Läufe.
-Metadatum `source_commit` dokumentiert nur den Repository-Stand, an dem die Berichte gelesen wurden.
 
 ## Weitere historische Berichte
 

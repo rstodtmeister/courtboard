@@ -1,8 +1,8 @@
 ---
 title: Teststrategie und Abdeckung
-updated: 2026-09-17
+updated: 2026-12-22
 status: source-reviewed
-source_commit: 0fa17d309b986079df46f12883f9996d7c3af467
+source_commit: afa3673d123ad7bc3fc25eec54a78d698dbd0de2
 ---
 
 # Teststrategie und Abdeckung
@@ -17,7 +17,7 @@ Dokumentationsprüfungen statt eines vollständigen Anwendungsbuilds.
 | Ebene | Einstieg | Grenze |
 | --- | --- | --- |
 | Node-Tests, TypeScript, Build | `npm --prefix web-admin run check` | Kein vollständiger Browser-/Datenbanklauf |
-| Datenbank | SQL-Dateien unter `supabase/tests/` | Entwicklungsdatenbank und Migrationen erforderlich; Runner vor Ausführung klären |
+| Datenbank | SQL-Dateien unter `supabase/tests/` | Entwicklungsdatenbank und Migrationen erforderlich; Runner siehe unten |
 | Browser | Skripte unter `scripts/test-*-browser.mjs` | Playwright/Chromium und je Skript passende Serverkonfiguration |
 | Java-Gerätewechsel | `mvn test-compile`, danach `java -ea -cp target/classes:target/test-classes org.example.ScoreSessionPersistenceTest` | Eigenständiger Assertions-Test; nicht automatisch ein JUnit-Lauf |
 | Wiki | `python3 scripts/check-knowledge.py` | Struktur, keine semantische Wahrheitsprüfung |
@@ -30,6 +30,27 @@ Existenz dieser Tests ist kein aktueller Erfolgsnachweis; siehe [Nachweise](evid
 Die Browserberichte für Erfassung und Protokolle beschreiben simulierte Supabase-Antworten.
 Das belegt Browserverhalten, nicht das Zusammenspiel mit einer echten Datenbank.
 Historische SQL-Berichte nutzen PGlite; gehostete Cron-/Netzwerkfunktionen wurden davon getrennt behandelt.
+
+## Lokale Referenz und SQL-Voraussetzungen
+
+Der [P1-Runner](../../../scripts/check-web-reference.py) baut zweimal mit festgelegten
+Versionen und synthetischer Konfiguration. Die [Anleitung](../../../docs/web-reference.md)
+beschreibt die optionale Browserprüfung für Erfassung und Gerätewechsel.
+
+Für die acht SQL-Dateien eine eigene, vollständig migrierte lokale Supabase-Instanz
+mit [PostgreSQL 17](../../../supabase/config.toml) und synthetischen Daten bereitstellen.
+Die [Worker-Migration](../../../supabase/migrations/20260910153000_schedule_hvv_delivery.sql)
+setzt pg_cron, pg_net und für den Worker Vault voraus. Keine echten Worker-Zugangsdaten setzen.
+Nur nach Prüfung der isolierten Zielinstanz und Rolle (Fixtures in auth.users und SET ROLE)
+je Datei mit psql ausführen. Beispiel für den konfigurierten lokalen Port, bisher ungeprüft
+
+```sh
+PGOPTIONS='-c plpgsql.check_asserts=on' psql -X -h 127.0.0.1 -p 54322 -U postgres -d postgres -v ON_ERROR_STOP=1 -f supabase/tests/reliable_score_operations.sql
+```
+
+[SQL-Runner-Hinweis](../../../supabase/tests/superadmin_sessions.sql). Exitcode,
+wirksame Assertions und Rücknahme der Daten je Datei prüfen. Browserproben mit
+echten lokalen Endpunkten bleiben eine eigene Integrationsprüfung.
 
 ## Prioritäten für funktionale Änderungen
 

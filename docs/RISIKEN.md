@@ -1,7 +1,7 @@
 # BeachGameAPP · Risiken und Entscheidungen
 
 Stand 22.12.2026. Die Risiken sind Prüfhypothesen für die [Arbeitspakete](PROJEKT.md).
-Es liegen aus dieser Einrichtung keine Laufzeitbefunde vor.
+Lokale Laufzeitbefunde stehen im [P1-Bericht](reports/web-reference-2026-12-22.md).
 
 ## R1 · Doppelzählung und Datenverlust
 
@@ -28,10 +28,10 @@ Wiederherstellung mit synthetischen Beständen erproben.
 
 ## R3 · Unvollständige Prüfnachweise und automatische Veröffentlichung
 
-Offen für P1, P2 und P5. Der [Workflow](../.github/workflows/deploy-pages.yml)
+Offen für P2 und P5. Der [Workflow](../.github/workflows/deploy-pages.yml)
 kann durch Push auf main veröffentlichen. Vorher Auswirkungen und Freigabe prüfen.
-Ein grüner Build lässt Rechte und Offline-Konflikte offen. SQL-Runner, Browserumgebung
-und messbare TS-Abdeckung sind noch zu verifizieren. Bei Änderungen am Workflow
+Ein grüner Build lässt Rechte und Offline-Konflikte offen. Die lokalen Browserproben simulieren das Backend.
+SQL-Runner und messbare TS-Abdeckung sind noch zu verifizieren. Bei Änderungen am Workflow
 auch das Verhalten bei einer absichtlich fehlgeschlagenen Prüfung isoliert nachweisen.
 
 ## E1 · Bestehende Website weiterverwenden

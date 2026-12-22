@@ -11,3 +11,10 @@
 - Umfang auf Dokumentation begrenzt. Keine Installation, Produktänderung,
   Anwendungsprüfung, Veröffentlichung oder Git-Schreibaktion. Die [Werkzeugauswahl](ARCHITEKTUR.md)
   bleibt ein Vorschlag. Der nächste Einstieg steht im [Stand](STAND.md).
+
+## 22.12.2026 · P1 als lokale Webreferenz
+
+- Auf Basis von `afa3673d123ad7bc3fc25eec54a78d698dbd0de2` Werkzeugversionen festgelegt,
+  zwei isolierte Builds automatisiert und die Offline-Browserprüfung synchronisiert.
+- [Prüfbericht](reports/web-reference-2026-12-22.md) mit ursprünglichem Kopierfehler,
+  Browserbefund, Gegenproben und Grenzen. [Anleitung](web-reference.md) zur Wiederholung.

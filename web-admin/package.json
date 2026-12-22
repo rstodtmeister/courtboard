@@ -1,6 +1,7 @@
 {
   "name": "courtboard-web-admin",
   "private": true,
+  "packageManager": "npm@10.9.9",
   "version": "0.1.0",
   "type": "module",
   "scripts": {

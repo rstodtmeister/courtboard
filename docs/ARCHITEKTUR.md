@@ -20,14 +20,14 @@ erschließt die Komponenten. Für den Webplan gelten folgende Schnittstellen.
   Bei Änderungen am gemeinsamen Vertrag beide Betriebsarten getrennt prüfen.
   Die Cloud-Garantien gelten nicht automatisch lokal.
 
-## Vorgeschlagene Kontrollen für P1 und P2
+## Lokale Referenz und geplante Kontrollen
 
 Die Auswahl ergänzt die [vorhandenen Skripte](../web-admin/package.json).
-Neue Werkzeuge und Schwellen sind noch nicht eingerichtet.
+P1 ist lokal eingerichtet. Die weiteren Kontrollen und Schwellen sind Vorschläge.
 
 | Ziel | Werkzeug und überprüfbare Regel |
 |---|---|
-| Wiederholbarer Build | Node und npm nach P1 auf konkrete kompatible Versionen festlegen, [Lockfile](../web-admin/package-lock.json) mit npm ci verwenden. Gleiche Plattform und Eingabewerte in zwei frischen Verzeichnissen verwenden. Relative Dateilisten und SHA-256-Werte von dist einschließlich Worker vergleichen. |
+| Wiederholbarer Build | [P1](web-reference.md) verwendet Node 22.24.0, npm 10.9.9 und npm ci mit [Lockfile](../web-admin/package-lock.json). Zwei saubere Builds auf demselben System vergleichen Testzahlen, relative Dateilisten und SHA-256-Werte einschließlich Worker. |
 | Format und Analyse | Prettier im Prüfmodus für Webquellen, ESLint mit typescript-eslint und React-Hooks-Regeln ergänzen. [Strict TypeScript](../web-admin/tsconfig.app.json) beibehalten. Deno-Funktionen separat mit deno check und deno lint prüfen. Generierte Dateien ausnehmen. Keine neuen ungeklärten Befunde. |
 | Abdeckung | node:test beibehalten. Zuerst V8-Abdeckung mit c8 an der Score-Logik erproben. [Tests mit dynamischen Imports](../web-admin/tests/score-outbox.test.mjs) laden transpilierten Code über Daten-URLs. Zuordnung zu TS-Zeilen und Zweigen mit absichtlich ungetestetem Zweig verifizieren. Bei Lücken direkte Modulimporte mit TS-Loader erproben. |
 | Auswertung | Erst bei korrekten Quellzuordnungen auch ungeladene Fachmodule mitzählen und je Modul eine Basis für Zeilen und Zweige festhalten. Rückgänge einzeln prüfen. Für A3, A4 und A6 Fehlerpfade unabhängig von Prozentwerten belegen. Browser und SQL über die Fallmatrix separat ausweisen. |
