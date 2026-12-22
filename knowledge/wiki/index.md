@@ -21,3 +21,11 @@ Stand des Quellenabgleichs: 17.09.2026, HEAD `0fa17d3` und lokale Wissensdateien
 | [Wiki-Entscheidung](decisions/llm-wiki.md) | Zweck und gewählte Umsetzung |
 
 [Pflegeregeln](AGENTS.md) · [Aktualisierungslog](log.md) · [Benutzung](../README.md)
+
+## BeachGameAPP · Projektplanung
+
+[Stand](../../docs/STAND.md) · [Anforderungen und Arbeitspakete](../../docs/PROJEKT.md) ·
+[Technische Grundlage](../../docs/ARCHITEKTUR.md) · [Risiken](../../docs/RISIKEN.md) ·
+[Historie](../../docs/HISTORIE.md)
+
+Die Planung vom 22.12.2026 ergänzt den Quellenabgleich der Fachseiten.

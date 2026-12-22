@@ -1,4 +1,29 @@
-# CourtBoard – Zusammenarbeit und Projektwissen
+# BeachGameAPP (CourtBoard) – Zusammenarbeit und Projektwissen
+
+## Auftrag und Übergabe
+
+- Lies [Projekt und Abnahme](docs/PROJEKT.md) und [Stand](docs/STAND.md).
+  Gleiche Auftrag, Branch, Index, lokale und neue Dateien ab. Erhalte fremde Änderungen.
+  Prüfe bei Bedarf [Architektur](docs/ARCHITEKTUR.md) und [Risiken](docs/RISIKEN.md).
+- Arbeite innerhalb des Auftrags autonom bis zur geprüften Lösung. Analysen und Reviews
+  bleiben lesend. Bei Prüfaufträgen nur isolierte Prüfausgaben erzeugen. Pläne und
+  frühere Freigaben erteilen keinen Folgeauftrag. Kläre wesentliche Zielkonflikte,
+  irreversible Folgen und fehlende Rechte vor dem betroffenen Schritt.
+- Verwende isolierte synthetische Daten. Schütze auch QR-Links, Tokens, lokale
+  Speicher, Protokolle und Sicherungen vor Offenlegung in Bildern, Berichten,
+  externen Diensten und Git. Keine Tests an Live-Spielen.
+- Reproduziere Fehler möglichst zuerst als scheiternden Regressionstest. Trenne
+  Beobachtung, Vermutung und belegte Ursache. Korrigiere im Auftrag und prüfe
+  Fehlerfall, benachbarten Normalfall und betroffene Suite ohne Abschwächungen.
+  Bei Hängern Fortschritt, Laufzeit und eigene Prozesse prüfen. Keine fremden
+  Prozesse beenden oder Sperrdateien auf Verdacht löschen.
+- Prüfe Übergaben gemeinsam mit dem gesamten Diff und neuen Dateien. Lass riskante
+  Änderungen unabhängig prüfen oder kennzeichne die Selbstprüfung. Berichte je
+  Kriterium Soll, Ergebnis, Nachweis und Lücken. Fehlende Pflichtnachweise lassen
+  die Abnahme offen. Aktualisiere den Stand und ergänze abgeschlossene Meilensteine
+  in der [Historie](docs/HISTORIE.md). Verlinke Detailbelege im Wiki.
+
+## Projektwissen und Rollen
 
 Vor relevanten Entwicklungsaufgaben [Wiki-Index](knowledge/wiki/index.md) und
 [Teststrategie](knowledge/wiki/testing/strategy.md) lesen. Für Wiki-Arbeit gelten
@@ -27,6 +52,13 @@ Befugnisse für Deployments und externe Aktionen ergeben sich aus dem Nutzerauft
 Strukturprüfung: `python3 scripts/check-knowledge.py`.
 
 ## Abschluss und Git
+
+- Für lokale Versionsverwaltung das bestehende Repository nutzen. Git-Schreibaktionen
+  nur im freigegebenen Umfang. Merge, Signierung und Veröffentlichung brauchen jeweils
+  einen ausdrücklichen Auftrag. Vor einem Commit nur geprüfte Pfade oder Teiländerungen
+  vormerken, bei fremdem Staging stoppen. Vorgemerkten Diff und `git diff --cached --check`
+  prüfen, Hooks erhalten, danach Hash, Dateien und Status kontrollieren.
+  Vor Push auf `main` die automatische Pages-Veröffentlichung berücksichtigen.
 
 - Nach Abschluss eines Auftrags, der Änderungen am Arbeitsbaum erzeugt, fragt der
   Hauptagent abschließend: „Soll ich die Änderungen jetzt committen und pushen?“

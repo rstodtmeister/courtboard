@@ -162,3 +162,8 @@ Neue Einträge anhängen; frühere Ereignisse nicht nachträglich umdeuten.
   Score-Test mit lokalen Umgebungswerten. Ein nicht aufgezähltes Node-Skript ergab keine
   Regelübereinstimmung. Die beim Check ausgegebene PATH-Alias-Warnung änderte die Ergebnisse nicht.
 - Keine Anwendungstests, Browserstarts, Netzwerkaufrufe oder Änderungen an globalen Regeln.
+
+## 2026-12-22 · BeachGameAPP
+
+[Arbeitsregeln](../../AGENTS.md) ergänzt und [Webplanung](../../docs/PROJEKT.md)
+im Index verlinkt. [Prüfumfang](../../docs/HISTORIE.md) auf Dokumentation begrenzt.
