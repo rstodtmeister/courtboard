@@ -18,3 +18,9 @@
   zwei isolierte Builds automatisiert und die Offline-Browserprüfung synchronisiert.
 - [Prüfbericht](reports/web-reference-2026-12-22.md) mit ursprünglichem Kopierfehler,
   Browserbefund, Gegenproben und Grenzen. [Anleitung](web-reference.md) zur Wiederholung.
+
+## 22.12.2026 · P2 für Web und Edge Functions
+
+Auf Basis von `b843346` Format-, Analyse-, Architektur- und Abdeckungsprüfungen
+eingerichtet. [Messwerte und Gegenproben](reports/quality-2026-12-22.md) einschließlich
+P1-Regression dokumentiert. [Offene Befunde](RISIKEN.md) einzeln weiterverfolgen.

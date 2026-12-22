@@ -2,16 +2,22 @@
 title: Testnachweise
 updated: 2026-12-22
 status: historical-report
-source_commit: afa3673d123ad7bc3fc25eec54a78d698dbd0de2
+source_commit: b843346a8ac57a9f1fce0494723b234d67e0fbaf
 ---
 
 # Testnachweise
 
+## 22.12.2026 · P2
+
+[Prüfbericht](../../../docs/reports/quality-2026-12-22.md) auf Basis des Quellen-Commits
+plus lokalen P2-Änderungen. Web- und Deno-Vergleich sowie Gegenproben erfolgreich.
+Der Vergleich lässt die dokumentierten Bestandsmeldungen sichtbar. Die c8-Werte
+gelten nur für sieben Score-Module. P1 einschließlich beider Browserproben bestanden.
+
 ## 22.12.2026 · P1
 
 [Lokaler P1-Bericht](../../../docs/reports/web-reference-2026-12-22.md) mit
-Werkzeugversionen, Testgruppen, Buildvergleich und Grenzen. Der Quellen-Commit
-bezeichnet die Basis vor den lokalen P1-Änderungen.
+Werkzeugversionen, Testgruppen, Buildvergleich und Grenzen. Die Basis vor den lokalen P1-Änderungen war `afa3673`.
 [Ausführung](../../../docs/web-reference.md) mit synthetischen Testwerten.
 
 ## Historische Nachweise

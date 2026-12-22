@@ -34,6 +34,7 @@ def snapshot(dest):
         files.extend(p for p in folder.rglob("*") if p.is_file()
                      and not any(part.startswith(".") and part != ".well-known"
                                  for part in p.relative_to(folder).parts))
+    files.append(WEB / "quality/coverage-loader.mjs")
     files.append(ROOT / "supabase/functions/submit-score/index.ts")
     files.extend(ROOT / "scripts" / name for name in BROWSER_TESTS)
     for source in files:

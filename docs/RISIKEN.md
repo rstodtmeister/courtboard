@@ -31,7 +31,7 @@ Wiederherstellung mit synthetischen Beständen erproben.
 Offen für P2 und P5. Der [Workflow](../.github/workflows/deploy-pages.yml)
 kann durch Push auf main veröffentlichen. Vorher Auswirkungen und Freigabe prüfen.
 Ein grüner Build lässt Rechte und Offline-Konflikte offen. Die lokalen Browserproben simulieren das Backend.
-SQL-Runner und messbare TS-Abdeckung sind noch zu verifizieren. Bei Änderungen am Workflow
+SQL-Runner und Abdeckung außerhalb der sieben Score-Module bleiben offen. Bei Änderungen am Workflow
 auch das Verhalten bei einer absichtlich fehlgeschlagenen Prüfung isoliert nachweisen.
 
 ## E1 · Bestehende Website weiterverwenden
@@ -44,6 +44,45 @@ Bei neuen Anforderungen an einen vollständig netzunabhängigen Turnierbetrieb d
 
 ## E2 · Qualität schrittweise absichern
 
-Vorschlag vom 22.12.2026 für R2 und R3. Erst reproduzierbare Referenzläufe und
-Rollenprüfungen schaffen, dann Grenzwerte anhand verlässlicher Messungen vereinbaren.
-Damit bleiben ungemessene Bereiche sichtbar. Neu bewerten, sobald P1 und P2 vorliegen.
+Am 22.12.2026 für R2 und R3 lokal umgesetzt. Die erste verifizierte Score-Messung liefert
+Untergrenzen je Modul. Vollständige Rollenprüfungen stehen noch aus. Nach P3 die
+Rechteprüfungen und nach P4 die Abdeckungsgrenzen erneut bewerten.
+
+## R4 · Bewerteter P2-Bestand am 22.12.2026
+
+Offen. Maßgebliche Einzelfundstellen sind die [Webliste](../web-admin/quality/reviewed.json)
+und die [Deno-Liste](../scripts/quality-deno.py). Die Einträge sind Vergleichswerte,
+keine bestätigten Laufzeitfehler. Bei jeder betroffenen Änderung und bei
+Werkzeugwechsel gelten die [Regeln zur Neubewertung](quality.md).
+
+| Fundstellen im Webprojekt unter src | Auswirkung und Wiedervorlage |
+|---|---|
+| 57 einzeln gehashte Formatabweichungen | Uneinheitlicher Stil. Bei Bearbeitung der jeweiligen Datei separat formatieren und Diff prüfen. Große Sammeländerungen würden die fachliche Prüfung erschweren. |
+| CourtDisplayApp.tsx, 13 ungenutzte Definitionen einschließlich Parameter games | Offenbar ungenutzte Anzeigehelfer. Vor Entfernung Aufrufer und Darstellung prüfen. |
+| ScoreEntryApp.tsx:13, GamesEditor.tsx:1,4,766, scoreEntrySteps.tsx:2,6 | Unbenutzte Imports beziehungsweise Parameter. Beim nächsten Umbau Typen und Signaturen prüfen. |
+| AdminDashboard.tsx:74,90,218 | Zwei Statuswerte und createScoreLink ungenutzt. Prüfen, ob Ladeanzeige oder Verknüpfung fehlt. |
+| dataApiGames.ts:1,2 und dataApiTournaments.ts:2 | Importreste im Adapter. Bei Bereinigung Seiteneffekte beachten. |
+| scoreSession.ts:10,30 | Drei absichtlich ausgesparte Felder bei Destrukturierung. Beim Umbau der Serialisierung nicht wieder in das gespeicherte Objekt aufnehmen. |
+| ScoreEntryApp.tsx:76,143,245 | Effekte lesen weitere Zustände, loadEntry oder persistLiveDraft. Vor Änderungen veraltete Abschlüsse, doppelte Lade- und Schreibvorgänge mit A3/A4 prüfen. |
+| GameProtocolsPage.tsx:20,64 | Zwei fehlende Funktionsabhängigkeiten und Zugriff auf request.current beim Aufräumen. Bei Turnierwechsel verspätete Antworten und Abbruch prüfen. |
+| TeamPhotosPanel.tsx:10 und YoutubeRecordingSettings.tsx:64 | load beziehungsweise call können veraltete Werte verwenden. Wechsel zwischen Turnieren und Konten prüfen. |
+| dataApiGames.ts:106 | Die übersetzte Fehlermeldung verliert die Ursache. Bei nächster API-Diagnose Ursache intern datensparsam erhalten. |
+| scoreOutbox.ts:55 | Ternärer Ausdruck ruft resolve oder reject auf. Bei Umstellung beide Zweige und Löschen der Wartenden prüfen. |
+
+Edge Functions mit dem Prüf-SDK 2.121.0. In manage-admins:165 passt der schmalere
+Nutzer aus dem Einladungsfallback nicht zum SDK-Typ. Zeilen 184, 196, 209 und 215
+melden mögliche Nullzugriffe bei Suche, Speicherung, Zuweisung und Antwort.
+Vor Änderungen an Adminrechten den bestehenden Nutzer und fehlgeschlagene Suche testen.
+Im HVV-Adapter fehlt an _shared/hvv.ts:169 Typschutz für die Abfrage. In
+list-hvv-tournaments:43 ist die privilegierte Client-Initialisierung ungenutzt.
+In process-hvv-deliveries:6 erscheint async entbehrlich. Bei der nächsten HVV-Änderung
+Typen, Client-Bedarf und Fortsetzung über waitUntil getrennt prüfen.
+
+## R5 · Restbefunde in der Abdeckungsmessung
+
+Der [P2-Audit](reports/quality-2026-12-22.md) meldet moderate Befunde bei glob und
+minimatch und deren Abhängigkeitskette test-exclude und c8. glob 13.0.7 ist abgekündigt.
+Nur feste lokale Dateimuster verwenden. Bei neuem kompatiblen c8 die Auflösung
+erneut prüfen und die Zuordnungsprobe wiederholen. Keine ungeprüfte Erzwingung
+anderer Hauptversionen. Die bislang ungeladenen Module für Eingabehilfen und
+Speicherung priorisiert mit eigenen Fehlerfällen abdecken.

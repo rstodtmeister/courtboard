@@ -173,3 +173,9 @@ im Index verlinkt. [Prüfumfang](../../docs/HISTORIE.md) auf Dokumentation begre
 [Lokale Webreferenz](../../docs/web-reference.md) und [Testnachweis](testing/evidence.md)
 ergänzt. Der [Bericht](../../docs/reports/web-reference-2026-12-22.md) trennt die
 lokalen Ergebnisse von offenen SQL- und Integrationsprüfungen. Keine Live-Aktion.
+
+## 2026-12-22 · P2
+
+[Prüfwege](testing/strategy.md), [Nachweise](testing/evidence.md) und Index ergänzt.
+[Bericht](../../docs/reports/quality-2026-12-22.md) mit Umfang der Abdeckung,
+bewerteten Bestandsmeldungen und unabhängiger Gegenprobe. Keine Live-Prüfung.

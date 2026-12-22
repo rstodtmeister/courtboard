@@ -23,15 +23,14 @@ erschließt die Komponenten. Für den Webplan gelten folgende Schnittstellen.
 ## Lokale Referenz und geplante Kontrollen
 
 Die Auswahl ergänzt die [vorhandenen Skripte](../web-admin/package.json).
-P1 ist lokal eingerichtet. Die weiteren Kontrollen und Schwellen sind Vorschläge.
+P1 und [P2](quality.md) sind lokal eingerichtet. Die CI-Einbindung bleibt geplant.
 
 | Ziel | Werkzeug und überprüfbare Regel |
 |---|---|
-| Wiederholbarer Build | [P1](web-reference.md) verwendet Node 22.24.0, npm 10.9.9 und npm ci mit [Lockfile](../web-admin/package-lock.json). Zwei saubere Builds auf demselben System vergleichen Testzahlen, relative Dateilisten und SHA-256-Werte einschließlich Worker. |
-| Format und Analyse | Prettier im Prüfmodus für Webquellen, ESLint mit typescript-eslint und React-Hooks-Regeln ergänzen. [Strict TypeScript](../web-admin/tsconfig.app.json) beibehalten. Deno-Funktionen separat mit deno check und deno lint prüfen. Generierte Dateien ausnehmen. Keine neuen ungeklärten Befunde. |
-| Abdeckung | node:test beibehalten. Zuerst V8-Abdeckung mit c8 an der Score-Logik erproben. [Tests mit dynamischen Imports](../web-admin/tests/score-outbox.test.mjs) laden transpilierten Code über Daten-URLs. Zuordnung zu TS-Zeilen und Zweigen mit absichtlich ungetestetem Zweig verifizieren. Bei Lücken direkte Modulimporte mit TS-Loader erproben. |
-| Auswertung | Erst bei korrekten Quellzuordnungen auch ungeladene Fachmodule mitzählen und je Modul eine Basis für Zeilen und Zweige festhalten. Rückgänge einzeln prüfen. Für A3, A4 und A6 Fehlerpfade unabhängig von Prozentwerten belegen. Browser und SQL über die Fallmatrix separat ausweisen. |
-| Architektur | dependency-cruiser für die TS-Importe vorsehen. Reine Punkteregeln dürfen weder React noch Datenadapter importieren. Keine neuen Zyklen und keine Importe aus Edge Functions in den Browser. Neue Module zuordnen und in isolierter Kopie einen verbotenen Import provozieren. Dynamische Zugriffe und RLS separat testen. |
+| Wiederholbarer Build | [P1](web-reference.md) verwendet Node 22.24.0, npm 10.9.9 und npm ci mit [Lockfile](../web-admin/package-lock.json). Zwei saubere Builds vergleichen Testzahlen, relative Dateilisten und SHA-256-Werte einschließlich Worker. |
+| Format und Analyse | Prettier, ESLint mit typescript-eslint und React Hooks sowie Strict TypeScript im Web. Deno check und lint für Edge Functions mit separatem Prüflock. Abweichungen vom [bewerteten Bestand](RISIKEN.md) blockieren die Prüfung. |
+| Abdeckung | node:test, c8 und ein [TS-Loader](../web-admin/quality/coverage-loader.mjs) messen sieben Score-Module. Zuordnungsprobe und Untergrenzen je Modul siehe [P2-Bericht](reports/quality-2026-12-22.md). A3, A4 und A6 zusätzlich über die Fallmatrix belegen. |
+| Architektur | [Importregeln](../web-admin/.dependency-cruiser.cjs) verbieten Zyklen, nicht aufgelöste Importe, React und Datenadapter in reinen Punkteregeln sowie Backend-Importe außer dem gemeinsamen Score-Schema über scoreSession. Dynamisch gebildete Pfade und RLS separat prüfen. |
 | Integration | Bestehende Playwright-Skripte für schnelle Bedienproben nutzen. Ergänzend lokale Supabase-CLI mit Containerlaufzeit für Migrationen, konkurrierende RPCs und Rollenwechsel planen. CI-Prüfjob vom Deployment trennen und Veröffentlichung an erfolgreiche Pflichtläufe binden. |
 
 Formatierung nur für beauftragte Dateien. Altbefunde einzeln mit Fundstelle, Auswirkung

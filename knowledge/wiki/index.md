@@ -30,4 +30,6 @@ Stand des Quellenabgleichs: 17.09.2026, HEAD `0fa17d3` und lokale Wissensdateien
 
 [P1 lokal ausführen](../../docs/web-reference.md) · [P1-Testbericht](../../docs/reports/web-reference-2026-12-22.md)
 
-Die Planung und der lokale Webvergleich vom 22.12.2026 ergänzen den Quellenabgleich der Fachseiten.
+[P2 lokal ausführen](../../docs/quality.md) · [P2-Testbericht](../../docs/reports/quality-2026-12-22.md)
+
+Die Planung und die lokalen Prüfungen vom 22.12.2026 ergänzen den Quellenabgleich der Fachseiten.

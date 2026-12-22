@@ -1,12 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFile } from 'node:fs/promises';
-import ts from 'typescript';
-const url = source => 'data:text/javascript;base64,' + Buffer.from(ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString('base64');
-const patchUrl = url(await readFile(new URL('../src/scorePatch.ts',import.meta.url),'utf8'));
-const { historyDelta } = await import(patchUrl);
-const source = (await readFile(new URL('../src/scoreOutbox.ts',import.meta.url),'utf8')).replace("'./scorePatch'",JSON.stringify(patchUrl));
-const { createScoreOutbox, ScoreTransportError } = await import(url(source));
+import { historyDelta } from '../src/scorePatch.ts';
+import { createScoreOutbox, ScoreTransportError } from '../src/scoreOutbox.ts';
+
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const draft = (n, completed=false) => ({referee:'C',set1_team_a:String(n),set1_team_b:'0',completed,point_history:JSON.stringify(Array.from({length:n},(_,i)=>({set:1,team:'A',scoreA:i+1,scoreB:0})))});
 function setup(shared) {

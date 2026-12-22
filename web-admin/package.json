@@ -8,7 +8,7 @@
     "dev": "vite --host 0.0.0.0",
     "typecheck": "tsc -b",
     "test:auth": "node --test tests/auth-session.test.mjs",
-    "test:score": "node --test tests/score-save-order.test.mjs tests/score-outbox.test.mjs tests/score-resume.test.mjs tests/score-session.test.mjs",
+    "test:score": "node --test --import ./quality/coverage-loader.mjs tests/score-save-order.test.mjs tests/score-outbox.test.mjs tests/score-resume.test.mjs tests/score-session.test.mjs",
     "build": "tsc -b && vite build",
     "check": "npm run test:auth && npm run test:score && npm run test:display && npm run test:hvv && npm run test:protocols && npm run test:court-qr && npm run test:referees && npm run test:companion && npm run typecheck && npm run build",
     "preview": "vite preview --host 127.0.0.1",
@@ -17,7 +17,13 @@
     "test:court-qr": "node --test tests/court-qr.test.mjs tests/court-stream.test.mjs",
     "test:protocols": "node --test tests/game-protocols.test.mjs",
     "test:referees": "node --test tests/referee-suggestions.test.mjs",
-    "test:companion": "node --test tests/team-companion.test.mjs tests/match-history.test.mjs tests/youtube-replay.test.mjs"
+    "test:companion": "node --test tests/team-companion.test.mjs tests/match-history.test.mjs tests/youtube-replay.test.mjs",
+    "format:check": "node quality/check.mjs format",
+    "lint": "node quality/check.mjs lint",
+    "architecture": "depcruise --config .dependency-cruiser.cjs src",
+    "coverage": "node quality/coverage.mjs",
+    "quality": "npm run typecheck && npm run format:check && npm run lint && npm run architecture && npm run coverage",
+    "quality:probe": "node quality/probe.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.53.0",
@@ -29,8 +35,15 @@
     "vite": "^7.0.0"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
-    "typescript": "^5.8.3"
+    "c8": "12.0.0",
+    "dependency-cruiser": "18.9.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "8.77.0"
   }
 }

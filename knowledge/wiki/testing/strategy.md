@@ -2,7 +2,7 @@
 title: Teststrategie und Abdeckung
 updated: 2026-12-22
 status: source-reviewed
-source_commit: afa3673d123ad7bc3fc25eec54a78d698dbd0de2
+source_commit: b843346a8ac57a9f1fce0494723b234d67e0fbaf
 ---
 
 # Teststrategie und Abdeckung
@@ -17,6 +17,7 @@ Dokumentationsprüfungen statt eines vollständigen Anwendungsbuilds.
 | Ebene | Einstieg | Grenze |
 | --- | --- | --- |
 | Node-Tests, TypeScript, Build | `npm --prefix web-admin run check` | Kein vollständiger Browser-/Datenbanklauf |
+| [P2](../../../docs/quality.md) | `npm --prefix web-admin run quality` und `python3 scripts/quality-deno.py` | Vergleich mit bewerteten Altbefunden. Abdeckung nur für Score-TS. |
 | Datenbank | SQL-Dateien unter `supabase/tests/` | Entwicklungsdatenbank und Migrationen erforderlich; Runner siehe unten |
 | Browser | Skripte unter `scripts/test-*-browser.mjs` | Playwright/Chromium und je Skript passende Serverkonfiguration |
 | Java-Gerätewechsel | `mvn test-compile`, danach `java -ea -cp target/classes:target/test-classes org.example.ScoreSessionPersistenceTest` | Eigenständiger Assertions-Test; nicht automatisch ein JUnit-Lauf |

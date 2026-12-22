@@ -4,12 +4,11 @@ import test from 'node:test';
 import ts from 'typescript';
 
 const apiSource = await readFile(new URL('../src/dataApiScore.ts', import.meta.url), 'utf8');
-const queueSource = await readFile(new URL('../src/scoreSaveQueue.ts', import.meta.url), 'utf8');
 const asModule = (code) => 'data:text/javascript;base64,' + Buffer.from(code).toString('base64');
 const compile = (source) => ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
-const queueUrl = asModule(compile(queueSource));
+const queueUrl = new URL('../src/scoreSaveQueue.ts', import.meta.url).href;
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 let moduleId = 0;
 
