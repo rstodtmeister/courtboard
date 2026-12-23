@@ -2,19 +2,26 @@
 title: Testnachweise
 updated: 2026-12-23
 status: historical-report
-source_commit: 9911c758e776cbdc0550aacf1d44b1e7541ce62f
+source_commit: ce4b975362ca7a1c7ca2231b9f95322c3f497242
 ---
 
 # Testnachweise
 
-## 23.12.2026 · P5
+## 23.12.2026 · P5 auf GitHub Actions
+
+[Nachprüfung](../../../docs/reports/p5-actions-2026-12-23.md) für `ce4b975`.
+Alle drei Jobs bestanden im ersten Versuch. Die beiden Referenzbuilds mit je
+117 Tests entsprachen dem lokalen Manifest. GitHub bestätigte das Pages-Deployment.
+Die Warnungen und die produktive Supabase-Integration bleiben zu prüfen.
+
+## 23.12.2026 · P5 lokal
 
 [Freigabeprüfung A1 bis A6](../../../docs/reports/p5-2026-12-23.md) auf Basis von
 `9911c75` mit P5-Arbeitsbaum. PostgreSQL 17.12 führte 37 Migrationen und elf
 SQL-Suiten aus. Eine zweite Verbindung wartete auf die konkurrierende Operation.
 Der Browser bestätigte 2:0 und las die übereinstimmenden Ergebnisse aus Verwaltung
 und öffentlicher Ansicht über einen Testadapter. Der negative Wiki-Test sperrte
-in der lokalen Simulation Build und Deployment. Keine gehostete Prüfung.
+in der lokalen Simulation Build und Deployment. Der gehostete Lauf folgte nach dem Push.
 
 ## 23.12.2026 · P4
 

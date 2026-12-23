@@ -2,7 +2,7 @@
 title: Betrieb und Veröffentlichung
 updated: 2026-12-23
 status: source-reviewed
-source_commit: 9911c758e776cbdc0550aacf1d44b1e7541ce62f
+source_commit: ce4b975362ca7a1c7ca2231b9f95322c3f497242
 ---
 
 # Betrieb und Veröffentlichung
@@ -63,5 +63,7 @@ Migrationen. Die Rechte-Regression liegt als SQL-Test vor.
 ## Offene Punkte
 
 Keine produktive Veröffentlichung oder Live-Konfigurationsprüfung bei Wiki-Einrichtung.
-Gehosteten Ablauf und Rückrollplan je Migration prüfen,
+Der [P5-Workflow](../../../docs/reports/p5-actions-2026-12-23.md) veröffentlichte
+das Frontend von `ce4b975` erfolgreich. Actions-Laufzeiten und den
+Rückrollplan je Migration prüfen,
 keine pauschale Rücksetzbarkeit annehmen.

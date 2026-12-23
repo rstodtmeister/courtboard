@@ -38,4 +38,6 @@ Stand des Quellenabgleichs: 17.09.2026, HEAD `0fa17d3` und lokale Wissensdateien
 
 [P5 · Ergebnis und Freigabeprüfung](../../docs/reports/p5-2026-12-23.md)
 
+[P5 · GitHub Actions und Pages](../../docs/reports/p5-actions-2026-12-23.md)
+
 Die Planung und die lokalen Prüfungen vom 22. und 23.12.2026 ergänzen den Quellenabgleich der Fachseiten.

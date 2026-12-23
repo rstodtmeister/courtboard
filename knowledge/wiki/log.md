@@ -197,3 +197,8 @@ Ein echter Gerätewechsel gegen Supabase steht aus.
 [Ergebnis und Freigabe](../../docs/reports/p5-2026-12-23.md) mit Einzelcourt,
 PostgreSQL-Prüfung, Testnachweisen und Pages-Abhängigkeiten ergänzt. Gehostete
 Ausführung und vollständige Supabase-Integration bleiben offen.
+
+## 2026-12-23 · P5 auf GitHub Actions
+
+[Nachprüfung für ce4b975](../../docs/reports/p5-actions-2026-12-23.md) ergänzt.
+GitHub bestätigte verify, build und deploy. Warnungen und offene Backend-Prüfungen erfasst.

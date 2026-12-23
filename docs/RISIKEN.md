@@ -37,8 +37,9 @@ Wiederherstellung mit synthetischen Beständen erproben.
 
 Der [Workflow](../.github/workflows/deploy-pages.yml) kann nach erfolgreichen
 Pflichtprüfungen durch Push auf main veröffentlichen. Die [Negativprobe](../scripts/check-pages-gate.py)
-wertet die Jobabhängigkeiten lokal aus. Der gehostete Lauf, die Produktionskonfiguration
-und eine echte Supabase-Integration sind offen. Bei Änderungen die Probe wiederholen.
+wertet die Jobabhängigkeiten lokal aus. Der [gehostete P5-Lauf](reports/p5-actions-2026-12-23.md)
+war erfolgreich. Die Warnungen zu den Actions-Laufzeiten und die Überprüfung
+der produktiven Supabase-Integration bleiben offen. Bei Änderungen die Probe wiederholen.
 Der Pages-Job führt keine Migrationen aus. Die gemessene Abdeckung bleibt auf sieben
 Score-Module begrenzt.
 

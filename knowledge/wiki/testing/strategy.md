@@ -2,7 +2,7 @@
 title: Teststrategie und Abdeckung
 updated: 2026-12-23
 status: source-reviewed
-source_commit: 9911c758e776cbdc0550aacf1d44b1e7541ce62f
+source_commit: ce4b975362ca7a1c7ca2231b9f95322c3f497242
 ---
 
 # Teststrategie und Abdeckung
@@ -100,5 +100,6 @@ Siehe [Nachweise](evidence.md) und [Agenten](../agent-roles.md).
 
 Der [Pages-Workflow](../../../.github/workflows/deploy-pages.yml) verlangt einen
 erfolgreichen Prüfjob. Die [Negativprobe](../../../scripts/check-pages-gate.py)
-wertet die Abhängigkeiten lokal aus. Der gehostete Ablauf bleibt ungeprüft.
+wertet die Abhängigkeiten lokal aus. Der [gehostete P5-Lauf](../../../docs/reports/p5-actions-2026-12-23.md)
+bestand. Das Blockieren einer Veröffentlichung wurde in der Gegenprobe simuliert.
 Ein vollständiger aktueller E2E-Nachweis mit echter Supabase-Instanz ist hier nicht belegt.
