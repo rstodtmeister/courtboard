@@ -2,7 +2,7 @@
 title: Betrieb und Veröffentlichung
 updated: 2026-12-23
 status: source-reviewed
-source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
+source_commit: 9911c758e776cbdc0550aacf1d44b1e7541ce62f
 ---
 
 # Betrieb und Veröffentlichung
@@ -20,6 +20,19 @@ dass sie ohne eigene Authentifizierung sicher aufgerufen werden können; die jew
 Token-/Secret-Prüfung in der Funktion muss separat geprüft werden.
 
 Siehe [Architektur](../architecture/overview.md) und [Testlücken](../testing/strategy.md).
+
+## Prüfungen vor Pages
+
+Seit [P5](../../../docs/reports/p5-2026-12-23.md) setzt der Build einen erfolgreichen
+Job verify voraus. Er prüft Wiki, Workflow, Webqualität, Deno, zwei saubere Builds,
+Browser und PostgreSQL. Die Produktionsvariablen stehen nur im Build-Schritt.
+Erst der Job deploy erhält Schreibrechte für Pages und OIDC. Ein grüner Prüfjob
+sagt nichts über den Stand der Produktionsdatenbank aus.
+
+Nach der P3-Bestandsprüfung die [P4-Migration](../../../supabase/migrations/20261223100000_limit_court_lock_cleanup.sql)
+und [P5-Migration](../../../supabase/migrations/20261223110000_limit_completion_lock_cleanup.sql)
+in zeitlicher Reihenfolge einplanen. Sie begrenzen die Sperrbereinigung beim
+Öffnen und Abschließen eines Spiels.
 
 ## P3 vor Veröffentlichung
 
@@ -50,5 +63,5 @@ Migrationen. Die Rechte-Regression liegt als SQL-Test vor.
 ## Offene Punkte
 
 Keine produktive Veröffentlichung oder Live-Konfigurationsprüfung bei Wiki-Einrichtung.
-Der Workflow enthält bisher kein vollständiges Testgate. Rückrollplan je Migration prüfen;
+Gehosteten Ablauf und Rückrollplan je Migration prüfen,
 keine pauschale Rücksetzbarkeit annehmen.

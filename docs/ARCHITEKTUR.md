@@ -8,7 +8,8 @@ erschließt die Komponenten. Für den Webplan gelten folgende Schnittstellen.
 - React 19 und TypeScript im Browser → Fachlogik und [Datenzugriff](../web-admin/src/dataApi.ts).
   [Vite](../web-admin/vite.config.ts) erzeugt statische Dateien und den Service Worker
   für die Erfassung. Der [Pages-Workflow](../.github/workflows/deploy-pages.yml)
-  führt bei Push auf main Installation und Build aus. Der vollständige Testlauf fehlt dort.
+  verknüpft bei Push auf main und manuellem Start die Jobs verify, build und deploy.
+  Erst nach erfolgreichem Prüfjob erhält der Build die öffentlichen Supabase-Variablen.
 - Browser → [Supabase-Client](../web-admin/src/supabase.ts), Auth, Datenbank und Edge Functions.
   PostgreSQL, Rollen, Row Level Security (RLS) und Funktionsrechte begrenzen Zugriffe.
   Privilegierte Integrationen wie HVV bleiben serverseitig.
@@ -23,7 +24,7 @@ erschließt die Komponenten. Für den Webplan gelten folgende Schnittstellen.
 ## Lokale Referenz und geplante Kontrollen
 
 Die Auswahl ergänzt die [vorhandenen Skripte](../web-admin/package.json).
-P1 und [P2](quality.md) sind lokal eingerichtet. Die CI-Einbindung bleibt geplant.
+P1 und [P2](quality.md) sind lokal eingerichtet. Die CI-Einbindung ist in [P5](reports/p5-2026-12-23.md) beschrieben.
 
 | Ziel | Werkzeug und überprüfbare Regel |
 |---|---|
@@ -31,7 +32,7 @@ P1 und [P2](quality.md) sind lokal eingerichtet. Die CI-Einbindung bleibt geplan
 | Format und Analyse | Prettier, ESLint mit typescript-eslint und React Hooks sowie Strict TypeScript im Web. Deno check und lint für Edge Functions mit separatem Prüflock. Abweichungen vom [bewerteten Bestand](RISIKEN.md) blockieren die Prüfung. |
 | Abdeckung | node:test, c8 und ein [TS-Loader](../web-admin/quality/coverage-loader.mjs) messen sieben Score-Module. Zuordnungsprobe und Untergrenzen je Modul siehe [P2-Bericht](reports/quality-2026-12-22.md). A3, A4 und A6 zusätzlich über die Fallmatrix belegen. |
 | Architektur | [Importregeln](../web-admin/.dependency-cruiser.cjs) verbieten Zyklen, nicht aufgelöste Importe, React und Datenadapter in reinen Punkteregeln sowie Backend-Importe außer dem gemeinsamen Score-Schema über scoreSession. Dynamisch gebildete Pfade und RLS separat prüfen. |
-| Integration | Bestehende Playwright-Skripte für schnelle Bedienproben nutzen. Ergänzend lokale Supabase-CLI mit Containerlaufzeit für Migrationen, konkurrierende RPCs und Rollenwechsel planen. CI-Prüfjob vom Deployment trennen und Veröffentlichung an erfolgreiche Pflichtläufe binden. |
+| Integration | Playwright und PostgreSQL 17 prüfen den Spielabschluss über einen Testadapter. Der private Unix-Socket ist nur lokal erreichbar. Auth und Storage sind modelliert. Eine vollständige Supabase-Installation bleibt separat zu prüfen. |
 
 Formatierung nur für beauftragte Dateien. Altbefunde einzeln mit Fundstelle, Auswirkung
 und Wiedervorlage in [Risiken](RISIKEN.md) bewerten. Prüfungen bei Werkzeugwechsel

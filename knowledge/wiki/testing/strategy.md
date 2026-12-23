@@ -2,7 +2,7 @@
 title: Teststrategie und Abdeckung
 updated: 2026-12-23
 status: source-reviewed
-source_commit: db3f71eaadadb8d5cd302a450ef0c587c869969e
+source_commit: 9911c758e776cbdc0550aacf1d44b1e7541ce62f
 ---
 
 # Teststrategie und Abdeckung
@@ -44,10 +44,19 @@ Für [P3](../../../docs/reports/p3-2026-12-23.md) enthält der Referenzlauf mit
 [Konflikttest](../../../scripts/test-score-conflict-browser.mjs). Insbesondere
 bei Wiederaufnahme und nach Sperrfreigabe die Anzahl der Schreibversuche prüfen.
 Der [lokale SQL-Runner](../../../scripts/p3-sql.mjs) führt mit PGlite alle SQL-Dateien
-einschließlich [P3](../../../supabase/tests/p3_access.sql) und [P4](../../../supabase/tests/p4_mobile_score.sql) aus. Auth, Storage und
+einschließlich [P3](../../../supabase/tests/p3_access.sql), [P4](../../../supabase/tests/p4_mobile_score.sql)
+und [P5](../../../supabase/tests/p5_result.sql) aus. Auth, Storage und
 historische Grants sind modelliert. Der Scheduler und die pgcrypto-Erweiterung fehlen.
 
-Für den vollständigen Lauf der zehn SQL-Dateien eine eigene, vollständig migrierte lokale Supabase-Instanz
+Für [P5](../../../docs/reports/p5-2026-12-23.md) zusätzlich den Referenzlauf
+mit `--browser --postgres` ausführen. Der [Runner](../../../scripts/p5-postgres.sh)
+startet ein isoliertes PostgreSQL 17 mit pgcrypto und ohne Scheduler. Im
+[gemeinsamen Turnier](../../../scripts/p5-db/flow.mjs) prüfen zwei Verbindungen
+die konkurrierende Wiederholung. Der [Ergebnistest](../../../scripts/test-p5-browser.mjs)
+schreibt über den Adapter und liest aus games und public_games unter den
+jeweiligen Rollen. Ohne `--postgres` simuliert der Browser auch die Speicherung.
+
+Für den vollständigen Lauf der elf SQL-Dateien eine eigene, vollständig migrierte lokale Supabase-Instanz
 mit [PostgreSQL 17](../../../supabase/config.toml) und synthetischen Daten bereitstellen.
 Die [Worker-Migration](../../../supabase/migrations/20260910153000_schedule_hvv_delivery.sql)
 setzt pg_cron, pg_net und für den Worker Vault voraus. Keine echten Worker-Zugangsdaten setzen.
@@ -89,6 +98,7 @@ Siehe [Nachweise](evidence.md) und [Agenten](../agent-roles.md).
 
 ## Offene Punkte
 
-Der Pages-Workflow führt derzeit nur den Build aus; `npm run check`, SQL- und Browserprüfungen
-sind dort keine Deployment-Voraussetzung. Ein verbindliches CI-Testgate ist noch umzusetzen.
+Der [Pages-Workflow](../../../.github/workflows/deploy-pages.yml) verlangt einen
+erfolgreichen Prüfjob. Die [Negativprobe](../../../scripts/check-pages-gate.py)
+wertet die Abhängigkeiten lokal aus. Der gehostete Ablauf bleibt ungeprüft.
 Ein vollständiger aktueller E2E-Nachweis mit echter Supabase-Instanz ist hier nicht belegt.

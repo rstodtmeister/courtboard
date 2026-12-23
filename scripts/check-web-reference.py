@@ -14,7 +14,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web-admin"
-BROWSER_TESTS = ("test-score-browser.mjs", "test-score-device-handover.mjs", "test-score-conflict-browser.mjs", "test-p3-browser.mjs")
+BROWSER_TESTS = ("test-score-browser.mjs", "test-score-device-handover.mjs", "test-score-conflict-browser.mjs", "test-p3-browser.mjs", "test-p5-browser.mjs")
 
 
 def run(args, cwd, env, timeout=180):
@@ -88,7 +88,7 @@ class Preview(SimpleHTTPRequestHandler):
         pass  # Keep query strings out of logs.
 
 
-def browser_checks(folder, env):
+def browser_checks(folder, env, postgres=False):
     def serve(*args):
         return Preview(*args, directory=str(folder / "web-admin/dist"))
 
@@ -98,9 +98,17 @@ def browser_checks(folder, env):
             env["SCORE_PREVIEW_URL"] = f"http://127.0.0.1:{server.server_port}/"
             env["P3_PREVIEW_URL"] = env["SCORE_PREVIEW_URL"]
             failed = []
+            if postgres and "test-p5-browser.mjs" not in BROWSER_TESTS:
+                raise SystemExit("Missing mandatory PostgreSQL integration test")
             for name in BROWSER_TESTS:
                 try:
-                    run(["node", f"scripts/{name}"], folder, env, timeout=120)
+                    if postgres and name == "test-p5-browser.mjs":
+                        database_env = dict(env, PG_BIN=os.environ.get("PG_BIN", ""))
+                        # Allow the 145 s Node watchdog plus initdb, pg_ctl startup and shutdown.
+                        run(["bash", "scripts/p5-postgres.sh", str(folder / "scripts" / name)],
+                            ROOT, database_env, timeout=360)
+                    else:
+                        run(["node", f"scripts/{name}"], folder, env, timeout=120)
                 except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
                     print(error, flush=True)
                     failed.append(name)
@@ -114,7 +122,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", action="store_true", help="Run scoring and tournament access browser tests")
     parser.add_argument("--chrome", type=Path, help="Use a local Chrome executable for --browser")
+    parser.add_argument("--postgres", action="store_true", help="Run SQL suites and persist A5 in an isolated PostgreSQL 17 cluster")
     options = parser.parse_args()
+    if options.postgres and not options.browser:
+        parser.error("--postgres requires --browser")
     if options.chrome and not options.browser:
         parser.error("--chrome requires --browser")
     env = {key: os.environ[key] for key in ("HOME", "PATH", "TMPDIR", "SystemRoot") if key in os.environ}
@@ -139,7 +150,7 @@ def main():
             env["PLAYWRIGHT_MODULE"] = module.resolve(strict=True).as_uri()
             if options.chrome:
                 env["PLAYWRIGHT_EXECUTABLE_PATH"] = str(options.chrome.resolve(strict=True))
-            browser_checks(folder, env)
+            browser_checks(folder, env, options.postgres)
         else:
             print("Browser tests omitted (use --browser).")
 

@@ -48,3 +48,5 @@ build/
 
 # Local reference build toolchain
 /.local-tools/
+
+/scripts/p5-db/node_modules/

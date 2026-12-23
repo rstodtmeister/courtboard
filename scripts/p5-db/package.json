@@ -1,0 +1,7 @@
+{
+  "name": "courtboard-postgres-test",
+  "private": true,
+  "dependencies": {
+    "pg": "8.16.3"
+  }
+}

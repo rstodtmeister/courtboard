@@ -37,7 +37,9 @@ npm --prefix web-admin run quality:probe && python3 scripts/quality-deno.py --pr
 ```
 
 Die [P1-Referenz](web-reference.md) mit vollständiger Testsuite, Buildvergleich und
-optionalen Browserproben bleibt separat. Der Pages-Workflow ist unverändert.
+optionalen Browserproben bleibt separat. Der [Pages-Workflow](../.github/workflows/deploy-pages.yml)
+verlangt seit [P5](reports/p5-2026-12-23.md) beide Prüfgruppen einschließlich
+Browser- und PostgreSQL-Lauf.
 
 ## Was wird geprüft?
 

@@ -6,8 +6,9 @@ Lokale Laufzeitbefunde stehen im [P1-Bericht](reports/web-reference-2026-12-22.m
 ## R1 · Doppelzählung und Datenverlust
 
 [P4](reports/p4-2026-12-23.md) belegt die einmalige Wirkung im simulierten
-Browserablauf und separat in SQL. Für P5 bleiben echte Parallelzugriffe und der
-durchgängige Abgleich offen. Bei Konflikten ersetzt der Serverstand unbestätigte
+Browserablauf und separat in SQL. [P5](reports/p5-2026-12-23.md) prüft die parallele
+Wiederholung über zwei Datenbankverbindungen. Gleichzeitige Eingaben über
+zwei Telefone mit echtem Supabase bleiben offen. Bei Konflikten ersetzt der Serverstand unbestätigte
 lokale Änderungen. Vor dem Gerätewechsel Bestätigung abwarten. Bei einem
 Speicherfehler die Seite offen lassen und die Turnierleitung hinzuziehen.
 
@@ -34,11 +35,12 @@ Wiederherstellung mit synthetischen Beständen erproben.
 
 ## R3 · Unvollständige Prüfnachweise und automatische Veröffentlichung
 
-Offen für P2 und P5. Der [Workflow](../.github/workflows/deploy-pages.yml)
-kann durch Push auf main veröffentlichen. Vorher Auswirkungen und Freigabe prüfen.
-Ein grüner Build lässt Rechte und Offline-Konflikte offen. Die lokalen Browserproben simulieren das Backend.
-SQL-Runner und Abdeckung außerhalb der sieben Score-Module bleiben offen. Bei Änderungen am Workflow
-auch das Verhalten bei einer absichtlich fehlgeschlagenen Prüfung isoliert nachweisen.
+Der [Workflow](../.github/workflows/deploy-pages.yml) kann nach erfolgreichen
+Pflichtprüfungen durch Push auf main veröffentlichen. Die [Negativprobe](../scripts/check-pages-gate.py)
+wertet die Jobabhängigkeiten lokal aus. Der gehostete Lauf, die Produktionskonfiguration
+und eine echte Supabase-Integration sind offen. Bei Änderungen die Probe wiederholen.
+Der Pages-Job führt keine Migrationen aus. Die gemessene Abdeckung bleibt auf sieben
+Score-Module begrenzt.
 
 ## E1 · Bestehende Website weiterverwenden
 

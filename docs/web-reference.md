@@ -53,11 +53,34 @@ Die Browserproben nutzen einen kurzlebigen HTTP-Server auf 127.0.0.1 mit freiem 
 eigene Browserkontexte und simulierte Supabase-Antworten. Die Version eines externen
 Chrome kann sich ändern. Für Vergleiche die Version im Bericht festhalten.
 
+## P5 mit PostgreSQL 17
+
+Mit `--browser` läuft zusätzlich der Ergebnisvergleich mit simuliertem Speicher.
+Für die Freigabeprüfung den Testclient installieren und das Verzeichnis mit
+postgres, initdb und pg_ctl angeben. Ohne PG_BIN wird pg_config verwendet.
+Den Lauf als unprivilegierter Benutzer mit Python 3, Bash, Node und Playwright
+starten. Auf Ubuntu mit installiertem PostgreSQL 17 zum Beispiel
+
+```sh
+npm ci --prefix scripts/p5-db --ignore-scripts --no-audit --no-fund
+export PG_BIN=/usr/lib/postgresql/17/bin
+python3 scripts/check-web-reference.py --browser --postgres
+```
+
+Der [PostgreSQL-Runner](../scripts/p5-postgres.sh) erstellt für jeden Aufruf
+einen eigenen Cluster unter /tmp ohne TCP-Listener, mit privatem Socket und
+eingeschalteten SQL-Assertions. Er stoppt und entfernt den Cluster beim Verlassen
+des Skripts. Für die SQL-Suiten allein reicht `bash scripts/p5-postgres.sh`.
+Bei einem Abbruch durch das Betriebssystem zuerst eigene Restprozesse prüfen.
+Der [P5-Bericht](reports/p5-2026-12-23.md) enthält den Mac-Aufruf und die Grenzen
+des Testadapters. Die SQL-Dateien und der Datenbankrunner werden aus dem
+Arbeitsbaum gelesen und sind vom Web-Manifest ausgenommen.
+
 ## Umfang und Auswertung
 
 - Der Runner kopiert den aktuellen Arbeitsstand einmal und erzeugt daraus zwei frische
   Verzeichnisse. Enthalten sind Webquellen, öffentliche Dateien, Tests, Buildkonfiguration,
-  gemeinsam genutzte Funktionen, der Score-Endpunkt und vier Browser-Skripte.
+  gemeinsam genutzte Funktionen, der Score-Endpunkt und fünf Browser-Skripte.
   Neue Quellwurzeln beim Hinzufügen im Runner berücksichtigen.
 - Beide Durchläufe verwenden UTC, den Modus supabase, die Mock-Adresse
   `https://example.supabase.co` und einen synthetischen Schlüssel. Vorhandene

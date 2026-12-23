@@ -2,7 +2,7 @@
 title: Öffentliche Anzeigen und Team-Begleiter
 updated: 2026-12-23
 status: source-reviewed
-source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
+source_commit: 9911c758e776cbdc0550aacf1d44b1e7541ce62f
 ---
 
 # Öffentliche Anzeigen und Team-Begleiter
@@ -14,6 +14,14 @@ Der Begleiter zeigt ausstehende Spiele und Schiedsrichterdienste samt vorausgehe
 auf demselben Court. Gewinner-/Verliererreferenzen werden nur aus abgeschlossenen Ergebnissen
 aufgelöst; unbekannte Referenzen bleiben sichtbar. Ergebnisse werden aus Sicht des gewählten
 Teams angezeigt, einschließlich Satzständen und Sonderwertungen.
+
+Die [Einzelansicht](../../../web-admin/src/CourtDisplayApp.tsx) zeigt die
+abgeschlossenen Spiele des gewählten Courts zusätzlich zum ersten offenen Spiel.
+Die Übersicht und die Einzelansicht verwenden dieselbe Ergebnisdarstellung.
+Der [A5-Test](../../../scripts/test-p5-browser.mjs) vergleicht Sieger und
+Satzstände mit der Verwaltung, auch bei laufendem Folgespiel im Hochformat.
+Die [SQL-Prüfung](../../../supabase/tests/p5_result.sql) prüft den öffentlichen
+Lesezugriff und die Trennung von privaten Protokollen.
 
 Punktverlauf und Auszeiten verwenden die gemeinsame PointFlow-Darstellung. Diese öffentlichen
 Ergebnisdaten sind vom privaten [Adminprotokoll](protocols.md) zu unterscheiden.

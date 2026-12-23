@@ -191,3 +191,9 @@ lokale PGlite-Prüfung mit modellierten Grants belegt keinen Produktionsstand.
 [Mobile Erfassung](../../docs/reports/p4-2026-12-23.md), Konfliktverhalten,
 Teststrategie und Nachweise ergänzt. Browser und PGlite liefen getrennt.
 Ein echter Gerätewechsel gegen Supabase steht aus.
+
+## 2026-12-23 · P5
+
+[Ergebnis und Freigabe](../../docs/reports/p5-2026-12-23.md) mit Einzelcourt,
+PostgreSQL-Prüfung, Testnachweisen und Pages-Abhängigkeiten ergänzt. Gehostete
+Ausführung und vollständige Supabase-Integration bleiben offen.

@@ -1,17 +1,17 @@
 # BeachGameAPP · Aktueller Stand
 
-**23.12.2026 · main · Basis db3f71eaadadb8d5cd302a450ef0c587c869969e**
+**23.12.2026 · main · Basis 9911c758e776cbdc0550aacf1d44b1e7541ce62f**
 
-- [P4](reports/p4-2026-12-23.md) ist lokal umgesetzt. Geprüft wurden mobile
-  Eingabe, Offline-Wiederholung und Gerätewechsel mit getrennten Browser- und
-  SQL-Tests. Der durchgängige Test gegen eine lokale Supabase-Instanz steht aus.
-- P3 ist lokal umgesetzt. [Prüfbericht](reports/p3-2026-12-23.md) zu Turnierimport,
-  Entzug von Rechten und Ablauf von Ergebnislinks. Der Browser verwendet simulierte
-  Antworten. P4 erweitert die neun SQL-Suiten auf zehn.
-- [P1](web-reference.md) mit Browseroption enthält Turnier- und Konfliktprüfung.
-  [P2](quality.md) vergleicht den überprüften Bestand.
-- Keine Veröffentlichung. Vor dem Rollout stehen die [Bestandsprüfung](RISIKEN.md),
-  eine vollständige Supabase-Integration und die Prüfung historischer Archivdaten aus.
+- [P5](reports/p5-2026-12-23.md) verbindet die Ergebnisprüfung im Browser mit
+  einer isolierten PostgreSQL-17-Instanz. Die Einzelansicht zeigt abgeschlossene
+  Spiele. Eine neue Migration schützt unbeteiligte Spiele beim Abschluss.
+- [P1](web-reference.md) mit `--browser --postgres` und [P2](quality.md) bilden
+  zusammen mit Wiki-Prüfung und Negativprobe den Prüfjob vor dem Pages-Build.
+  Der lokale Nachweis umfasst A1 bis A6 mit synthetischen Konten und Testdaten.
+- **Produktionsfreigabe offen.** Vor dem Rollout die [Bestandsprüfung](RISIKEN.md)
+  durchführen, die Migrationen P3 bis P5 und submit-score aufeinander abstimmen
+  und die Integration mit Supabase Auth, Edge Functions und PostgREST prüfen.
+  Der gehostete Workflow ist noch ungeprüft. Ein Push auf main kann Pages veröffentlichen.
 - Die Vorlage `agentenarchitektur/` bleibt lokal. Werkzeuge unter `.local-tools/`
-  sind ignoriert. Nächster Vorschlag ist [P5](PROJEKT.md) zur Freigabeprüfung.
-  Zuerst [Arbeitsregeln](../AGENTS.md), Auftrag und tatsächlichen Git-Stand abgleichen.
+  sind ignoriert. Vor dem nächsten Auftrag [Arbeitsregeln](../AGENTS.md),
+  [Projekt](PROJEKT.md) und tatsächlichen Git-Stand abgleichen.

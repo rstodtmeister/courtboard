@@ -2,10 +2,19 @@
 title: Testnachweise
 updated: 2026-12-23
 status: historical-report
-source_commit: db3f71eaadadb8d5cd302a450ef0c587c869969e
+source_commit: 9911c758e776cbdc0550aacf1d44b1e7541ce62f
 ---
 
 # Testnachweise
+
+## 23.12.2026 · P5
+
+[Freigabeprüfung A1 bis A6](../../../docs/reports/p5-2026-12-23.md) auf Basis von
+`9911c75` mit P5-Arbeitsbaum. PostgreSQL 17.12 führte 37 Migrationen und elf
+SQL-Suiten aus. Eine zweite Verbindung wartete auf die konkurrierende Operation.
+Der Browser bestätigte 2:0 und las die übereinstimmenden Ergebnisse aus Verwaltung
+und öffentlicher Ansicht über einen Testadapter. Der negative Wiki-Test sperrte
+in der lokalen Simulation Build und Deployment. Keine gehostete Prüfung.
 
 ## 23.12.2026 · P4
 

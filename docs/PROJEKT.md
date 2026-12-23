@@ -48,7 +48,10 @@ Jedes Paket braucht einen eigenen Auftrag. Der Hauptagent koordiniert nach den
    Für A2 bis A4 die [P4-Fälle](reports/p4-2026-12-23.md) im selben Lauf einschließen.
 4. Die [P2-Prüfungen](quality.md) für Web und Edge Functions ausführen. Bei Regeländerungen
    zusätzlich die Gegenproben und die betroffenen Regressionen prüfen.
-5. Für Rechte und Synchronisation die [SQL- und Integrationsprüfungen](../knowledge/wiki/testing/strategy.md)
+5. Für [P5](reports/p5-2026-12-23.md) den Referenzlauf mit `--browser --postgres`
+   sowie die Negativprobe `python3 scripts/check-pages-gate.py` ausführen.
+   Der Gesamtlauf nutzt eine private PostgreSQL-Instanz und fünf Browserprüfungen.
+6. Für Rechte und Synchronisation die [SQL- und Integrationsprüfungen](../knowledge/wiki/testing/strategy.md)
    auf einer isolierten lokalen Instanz ergänzen. Simulierte Antworten allein reichen hierfür nicht.
 
 Je Lauf Datum, Revision samt lokalen Abweichungen, Umgebung, Befehl, Exitcode,

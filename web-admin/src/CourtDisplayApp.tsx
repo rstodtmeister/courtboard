@@ -113,7 +113,7 @@ export function CourtDisplayApp({
   if (Number.isFinite(selectedCourt) && selectedCourt > 0) {
     return (
       <DisplayViewport orientation={orientation}>
-        <SingleCourtDisplay court={selectedCourt} tournamentId={tournament?.id ?? tournamentId} games={openGames.filter((game) => courtNumber(game.court) === selectedCourt)} orientation={orientation} streamUrl={tournament?.court_streams?.[String(selectedCourt)]} photos={teamPhotos} />
+        <SingleCourtDisplay court={selectedCourt} tournamentId={tournament?.id ?? tournamentId} games={sortedGames.filter((game) => courtNumber(game.court) === selectedCourt)} orientation={orientation} streamUrl={tournament?.court_streams?.[String(selectedCourt)]} photos={teamPhotos} />
       </DisplayViewport>
     );
   }
@@ -199,7 +199,8 @@ function StreamScoreOverlay({ game: currentGame,photos }: { game: Game;photos:Te
 }
 
 function SingleCourtDisplay({ court, tournamentId, games, orientation, streamUrl,photos }: { court: number; tournamentId?: string; games: Game[]; orientation: DisplayOrientation; streamUrl?: string;photos:TeamPhoto[] }) {
-  const currentGame = games[0] ?? null;
+  const currentGame = games.find((game) => !isCompleted(game));
+  const results = games.filter(isCompleted);
   const result = currentGame ? liveScoreParts(currentGame) : null;
   const scoreState = currentGame ? gameScoreState(currentGame) : null;
   const status = currentGame && scoreState ? singleCourtGameStatus(currentGame, scoreState) : "";
@@ -223,7 +224,7 @@ function SingleCourtDisplay({ court, tournamentId, games, orientation, streamUrl
           <a href={streamUrl} target="_blank" rel="noreferrer">Livestream auf {providerName} öffnen</a>
         </section>
       )}
-      {!embedUrl && <section className="single-court-card">
+      {!embedUrl && (currentGame || !results.length) && <section className="single-court-card">
         {currentGame ? (
           <>
             <div className={started ? "single-court-match" : "single-court-match not-started"}>
@@ -254,6 +255,7 @@ function SingleCourtDisplay({ court, tournamentId, games, orientation, streamUrl
           <div className="single-court-empty">Kein aktuelles Spiel</div>
         )}
       </section>}
+      {results.length > 0 && <DisplayResults games={results} />}
       </div>
     </main>
   );

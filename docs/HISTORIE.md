@@ -37,3 +37,10 @@ Gerätesperre und Offline-Status sichtbar gemacht. Ungewollte Schreibvorgänge n
 Konflikten und bei der Sperrbereinigung korrigiert. Die Outbox erholt sich nach
 vorübergehendem Fehler beim Speichern einer Quittung. [P4-Bericht](reports/p4-2026-12-23.md)
 mit lokalen Prüfergebnissen und offenen Integrationstests.
+
+## 23.12.2026 · P5 Ergebnis und Freigabe
+
+Endergebnis auf dem Einzelcourt ergänzt und beim Abschluss unnötige Änderungen
+an anderen Spielen beseitigt. [P5](reports/p5-2026-12-23.md) prüft den Abschluss
+mit lokalem PostgreSQL, zwei konkurrierende Datenbankzugriffe und die Abhängigkeit
+des Pages-Builds von den Pflichtprüfungen. Keine Produktionsfreigabe.
