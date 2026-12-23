@@ -32,4 +32,6 @@ Stand des Quellenabgleichs: 17.09.2026, HEAD `0fa17d3` und lokale Wissensdateien
 
 [P2 lokal ausführen](../../docs/quality.md) · [P2-Testbericht](../../docs/reports/quality-2026-12-22.md)
 
-Die Planung und die lokalen Prüfungen vom 22.12.2026 ergänzen den Quellenabgleich der Fachseiten.
+[P3 · Turnierverwaltung und Zugriffsrechte](../../docs/reports/p3-2026-12-23.md)
+
+Die Planung und die lokalen Prüfungen vom 22. und 23.12.2026 ergänzen den Quellenabgleich der Fachseiten.

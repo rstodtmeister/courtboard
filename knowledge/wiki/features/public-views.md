@@ -1,8 +1,8 @@
 ---
 title: Öffentliche Anzeigen und Team-Begleiter
-updated: 2026-09-19
+updated: 2026-12-23
 status: source-reviewed
-source_commit: 1c3170d01e9197e0fdf965d057639073c5096c10
+source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
 ---
 
 # Öffentliche Anzeigen und Team-Begleiter
@@ -30,6 +30,14 @@ gespiegelten Raster. Die Teamfotos liegen außen als abgerundete Quadrate; Teamn
 dazwischen und die Punkte unmittelbar neben der zentralen Satzanzeige. Das Raster behält die
 Zuordnung auch ohne vorhandenes Teamfoto bei. Die Bilder skalieren von 88 bis 112 Pixeln und
 werden in schmalen Ansichten auf 48 bis 72 Pixel reduziert.
+
+## Turniergrenzen
+
+Die [P3-Migration](../../../supabase/migrations/20261223090000_scope_tournament_access.sql)
+begrenzt anon und authenticated für public_games und public_tournaments auf Lesen.
+Beim [HVV-Import](../../../web-admin/src/admin/AdminDashboard.tsx) eines neuen Turniers
+starten Feldliste und Streamzuordnung leer. [Lokaler Nachweis](../../../docs/reports/p3-2026-12-23.md)
+mit simulierten Standardrechten und Antworten. Der produktive Stand ist offen.
 
 ## Quellen
 

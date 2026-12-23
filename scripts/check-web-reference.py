@@ -14,7 +14,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web-admin"
-BROWSER_TESTS = ("test-score-browser.mjs", "test-score-device-handover.mjs")
+BROWSER_TESTS = ("test-score-browser.mjs", "test-score-device-handover.mjs", "test-p3-browser.mjs")
 
 
 def run(args, cwd, env, timeout=180):
@@ -96,6 +96,7 @@ def browser_checks(folder, env):
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             env["SCORE_PREVIEW_URL"] = f"http://127.0.0.1:{server.server_port}/"
+            env["P3_PREVIEW_URL"] = env["SCORE_PREVIEW_URL"]
             failed = []
             for name in BROWSER_TESTS:
                 try:
@@ -111,7 +112,7 @@ def browser_checks(folder, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--browser", action="store_true", help="Run the two Playwright scoring tests")
+    parser.add_argument("--browser", action="store_true", help="Run scoring and tournament access browser tests")
     parser.add_argument("--chrome", type=Path, help="Use a local Chrome executable for --browser")
     options = parser.parse_args()
     if options.chrome and not options.browser:

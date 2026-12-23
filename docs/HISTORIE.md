@@ -24,3 +24,9 @@
 Auf Basis von `b843346` Format-, Analyse-, Architektur- und Abdeckungsprüfungen
 eingerichtet. [Messwerte und Gegenproben](reports/quality-2026-12-22.md) einschließlich
 P1-Regression dokumentiert. [Offene Befunde](RISIKEN.md) einzeln weiterverfolgen.
+
+## 23.12.2026 · P3 Turnierverwaltung und Rechte
+
+Auf Basis von `46a42cf` den Import und die Rückmeldung bei abgewiesenen Änderungen
+korrigiert. Rechte, Archivzuordnung und Linkablauf abgesichert. [P3-Bericht](reports/p3-2026-12-23.md)
+mit Browser- und SQL-Nachweisen und [offene Betriebsfragen](RISIKEN.md). Kein Deployment.

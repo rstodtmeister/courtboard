@@ -1,8 +1,8 @@
 ---
 title: Betrieb und Veröffentlichung
-updated: 2026-09-17
+updated: 2026-12-23
 status: source-reviewed
-source_commit: 0fa17d309b986079df46f12883f9996d7c3af467
+source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
 ---
 
 # Betrieb und Veröffentlichung
@@ -20,6 +20,15 @@ dass sie ohne eigene Authentifizierung sicher aufgerufen werden können; die jew
 Token-/Secret-Prüfung in der Funktion muss separat geprüft werden.
 
 Siehe [Architektur](../architecture/overview.md) und [Testlücken](../testing/strategy.md).
+
+## P3 vor Veröffentlichung
+
+[Bestandsprüfung und Indexaufbau](../../../docs/RISIKEN.md) vor Anwendung der
+[P3-Migration](../../../supabase/migrations/20261223090000_scope_tournament_access.sql)
+planen. Den Fremdschlüssel protocol_event_owner nach Prüfung der Altbestände separat
+validieren. Die geänderte Funktion [submit-score](../../../supabase/functions/submit-score/index.ts)
+und die Datenbank werden vom Pages-Workflow nicht veröffentlicht. Die [lokalen Tests](../../../docs/reports/p3-2026-12-23.md)
+sind kein Nachweis einer Veröffentlichung.
 
 ## Ergänzungen aus der aktuellen Historie
 

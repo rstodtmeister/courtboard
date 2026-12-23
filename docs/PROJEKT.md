@@ -44,9 +44,10 @@ Jedes Paket braucht einen eigenen Auftrag. Der Hauptagent koordiniert nach den
    vollständige Webprüfungen durch. Für Erfassungsänderungen ergänzend die dort
    beschriebene Browseroption nutzen. Gezielt bei bereits eingerichteten Abhängigkeiten
    mit `npm --prefix web-admin run test:score` beginnen.
-3. Die [P2-Prüfungen](quality.md) für Web und Edge Functions ausführen. Bei Regeländerungen
+3. Für A1 und A6 die [P3-Prüfungen](reports/p3-2026-12-23.md) im Browser und mit PGlite ausführen.
+4. Die [P2-Prüfungen](quality.md) für Web und Edge Functions ausführen. Bei Regeländerungen
    zusätzlich die Gegenproben und die betroffenen Regressionen prüfen.
-4. Für Rechte und Synchronisation die [SQL- und Integrationsprüfungen](../knowledge/wiki/testing/strategy.md)
+5. Für Rechte und Synchronisation die [SQL- und Integrationsprüfungen](../knowledge/wiki/testing/strategy.md)
    auf einer isolierten lokalen Instanz ergänzen. Simulierte Antworten allein reichen hierfür nicht.
 
 Je Lauf Datum, Revision samt lokalen Abweichungen, Umgebung, Befehl, Exitcode,

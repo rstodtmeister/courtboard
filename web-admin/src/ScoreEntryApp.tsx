@@ -5,12 +5,12 @@ import { ScoreSyncStatus } from "./ScoreSyncStatus";
 import { HvvDeliveryStatus } from "./HvvDeliveryStatus";
 import React, { FormEvent, useEffect, useRef, useState } from "react";
 import { gameRatingOptions } from "./appConfig";
-import { dataMode, scoreOutbox, heartbeatScoreEntry, loadScoreEntry, submitScore } from "./dataApi";
+import { dataMode, expiredLinkMessage, scoreOutbox, heartbeatScoreEntry, loadScoreEntry, submitScore } from "./dataApi";
 import { canAcceptPointInput, draftFromGame, draftWithSetScore, hasTwoSetLeadAfterSecondSet, isPlausibleSetResult, parsePointHistory, parseTimeoutHistory, rebuildUndoHistory, scoreForSet, serializePointHistory, validateManualResult, withScoreAutomation } from "./scoreLogic";
 import { clearCompletedScoreEntry, clearScoreEntryResume, type CompletedScoreEntryState, loadCompletedScoreEntry, loadScoreEntryResume, saveCompletedScoreEntry, saveScoreEntryResume } from "./scoreEntryStorage";
 import { FinalReviewStep, LiveSetStep, LockedScoreEntry, ManualResultTable, ManualResultValidation, PlayerLabelsStep, RefereeSelectStep, ScoreContextBox, ServerSelectionStep, SetupPreviewStep, ThankYouStep } from "./scoreEntrySteps";
 import { duplicatePlayersForTeam, numberedDuplicatePlayers, playersForTeam } from "./scoreEntryHelpers";
-import type { Game, GameDraft, ScoreEntryData } from "./types";
+import type { GameDraft, ScoreEntryData } from "./types";
 import type { LiveSnapshot, ScoreEntryResumeState, ScoreWorkflowStep, ServerSetupStep, TeamKey } from "./workflowTypes";
 
 export function ScoreEntryApp({ token }: { token: string }) {
@@ -161,7 +161,11 @@ function ScoreEntryContent({ token }: { token: string }) {
       } catch (heartbeatError) {
         if (stopped) return;
         const text = heartbeatError instanceof Error ? heartbeatError.message : "Court-Sperre konnte nicht verlaengert werden.";
-        if (text.includes("anderen Geraet") || text.includes("bereits")) setLockedMessage(text);
+        if (text === expiredLinkMessage) {
+          setError(text);
+          setSelectedGameId("");
+          setDraft(null);
+        } else if (text.includes("anderen Geraet") || text.includes("bereits")) setLockedMessage(text);
         else setLiveError(text);
       }
     };

@@ -32,7 +32,7 @@ for (const scenario of ['success','submit failure','refresh failure','refresh re
   });
 }
 
-test('score endpoint acknowledges a durable completion without waiting for HVV, and reports database timing', async()=>{
+test('score endpoint acknowledges a durable completion without waiting for HVV, and reports database timing', async(t)=>{
   let handler;
   const backgrounds=[];
   const calls=[];
@@ -60,5 +60,42 @@ test('score endpoint acknowledges a durable completion without waiting for HVV, 
     assert.equal(backgrounds.length,1);
     const invalid=await handler(new Request('https://test/submit-score',{method:'POST',body:JSON.stringify({token:'test',deviceId:'test',completed:true,set1TeamA:'13',set1TeamB:'13'})}));
     assert.equal(invalid.status,400); assert.equal(calls.length,1);
+    await t.test('expired link at exact deadline fails before any game lookup or lock', async (t) => {
+      const now = Date.parse('2026-12-23T12:00:00Z');
+      t.mock.method(Date, 'now', () => now);
+      globalThis.__scoreClient = {
+        from(table) {
+          assert.equal(table, 'score_entry_links');
+          return {
+            select() { return this; },
+            eq() { return this; },
+            async maybeSingle() { return { data: { expires_at: new Date(now).toISOString() } }; },
+          };
+        },
+      };
+      const result = await handler(new Request('https://test/submit-score?token=expired&deviceId=fixture'));
+      assert.equal(result.status, 410);
+      const body = await result.json();
+      assert.equal(body.code, 'token_expired');
+      assert.match(body.error, /abgelaufen.*Turnierleitung/);
+      assert.equal(body.games, undefined);
+    });
+
+    await t.test('expiry during an active session rejects heartbeat with a recovery hint', async () => {
+      globalThis.__scoreClient = {
+        async rpc(name, args) {
+          assert.equal(name, 'submit_score_atomic');
+          assert.equal(args.p_heartbeat, true);
+          return { error: { message: 'score_token_expired' } };
+        },
+      };
+      const result = await handler(new Request('https://test/submit-score', {
+        method: 'POST',
+        body: JSON.stringify({ token: 'expired', deviceId: 'fixture', action: 'heartbeat' }),
+      }));
+      assert.equal(result.status, 410);
+      assert.match((await result.json()).error, /abgelaufen.*Turnierleitung/);
+      assert.equal(backgrounds.length, 1);
+    });
   } finally { Object.assign(globalThis,previous); delete globalThis.__scoreClient; }
 });

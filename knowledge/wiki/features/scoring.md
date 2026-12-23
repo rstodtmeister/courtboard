@@ -1,8 +1,8 @@
 ---
 title: Zuverlässige Ergebniserfassung
-updated: 2026-09-19
+updated: 2026-12-23
 status: source-reviewed
-source_commit: 9a4d93b795bb451a9763a298f17fd3f961ee8249
+source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
 ---
 
 # Zuverlässige Ergebniserfassung
@@ -42,6 +42,15 @@ anstehen; Fehler werden erneut versucht. Bis dahin bleibt die Queue blockiert.
 Das kann unbestätigte lokale Änderungen ersetzen; sie werden nicht nachträglich eingemischt.
 Andere blockierte Sitzungen verweisen an die Turnierleitung. Die historische Beschreibung
 von 11.09. beschreibt deshalb nicht den vollständigen heutigen Bedienablauf.
+
+## Ablauf eines Ergebnislinks
+
+[submit-score](../../../supabase/functions/submit-score/index.ts) prüft beim Öffnen
+auch die Gleichheit mit dem Ablaufzeitpunkt. Der [Webadapter](../../../web-admin/src/dataApiScore.ts)
+behandelt HTTP 410 als endgültige Ablehnung und verweist zur Turnierleitung.
+Bekannt abgelaufene Einträge werden nicht aus dem lokalen Speicher geöffnet.
+Ausstehende Entwürfe bleiben ihrem Link zugeordnet. Ein neuer Link für dasselbe
+Spiel übernimmt diese Eingaben nicht. Siehe [P3](../../../docs/reports/p3-2026-12-23.md).
 
 ## Quellen
 

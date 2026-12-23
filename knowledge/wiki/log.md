@@ -179,3 +179,9 @@ lokalen Ergebnisse von offenen SQL- und Integrationsprüfungen. Keine Live-Aktio
 [Prüfwege](testing/strategy.md), [Nachweise](testing/evidence.md) und Index ergänzt.
 [Bericht](../../docs/reports/quality-2026-12-22.md) mit Umfang der Abdeckung,
 bewerteten Bestandsmeldungen und unabhängiger Gegenprobe. Keine Live-Prüfung.
+
+## 2026-12-23 · P3
+
+[Turnier- und Zugriffstests](../../docs/reports/p3-2026-12-23.md) aufgenommen.
+Erfassung, öffentliche Ansichten, Betrieb und Testseiten aktualisiert. Die
+lokale PGlite-Prüfung mit modellierten Grants belegt keinen Produktionsstand.

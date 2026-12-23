@@ -1,15 +1,22 @@
 ---
 title: Testnachweise
-updated: 2026-12-22
+updated: 2026-12-23
 status: historical-report
-source_commit: b843346a8ac57a9f1fce0494723b234d67e0fbaf
+source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
 ---
 
 # Testnachweise
 
+## 23.12.2026 · P3
+
+[Prüfbericht zu A1 und A6](../../../docs/reports/p3-2026-12-23.md) auf Basis des
+Quellen-Commits plus lokalen Änderungen. Die Browserproben mit simuliertem
+Supabase und die neun SQL-Dateien unter PGlite bestanden. Der Status einer
+gehosteten Instanz wurde nicht geprüft.
+
 ## 22.12.2026 · P2
 
-[Prüfbericht](../../../docs/reports/quality-2026-12-22.md) auf Basis des Quellen-Commits
+[Prüfbericht](../../../docs/reports/quality-2026-12-22.md) auf Basis von `b843346`
 plus lokalen P2-Änderungen. Web- und Deno-Vergleich sowie Gegenproben erfolgreich.
 Der Vergleich lässt die dokumentierten Bestandsmeldungen sichtbar. Die c8-Werte
 gelten nur für sieben Score-Module. P1 einschließlich beider Browserproben bestanden.

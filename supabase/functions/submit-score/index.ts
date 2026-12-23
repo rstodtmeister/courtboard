@@ -104,8 +104,8 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: "Invalid token" }, 404);
     }
 
-    if (link.expires_at && new Date(link.expires_at).getTime() < Date.now()) {
-      return jsonResponse({ error: "Token expired" }, 410);
+    if (link.expires_at && new Date(link.expires_at).getTime() <= Date.now()) {
+      return expiredLink();
     }
 
 
@@ -234,7 +234,7 @@ Deno.serve(async (req) => {
   const dbMs = performance.now() - dbStarted;
   if (updateError) {
     if (updateError.message.includes("score_token_invalid")) return jsonResponse({ error: "Invalid token" }, 404);
-    if (updateError.message.includes("score_token_expired")) return jsonResponse({ error: "Token expired" }, 410);
+    if (updateError.message.includes("score_token_expired")) return expiredLink();
     return scoreDatabaseError(updateError.message);
   }
   const completed = validated?.completed ?? false;
@@ -269,6 +269,10 @@ function gameOrderSortKey(game: { number: string | null; display_order?: number 
 function gameNumberSortKey(number: string | null) {
   const match = (number ?? "").match(/\d+/);
   return match ? Number.parseInt(match[0], 10) : Number.MAX_SAFE_INTEGER;
+}
+
+function expiredLink() {
+  return jsonResponse({ code: "token_expired", error: "Dieser Ergebnislink ist abgelaufen. Bitte bei der Turnierleitung einen neuen Link anfordern." }, 410);
 }
 
 function scoreDatabaseError(message: string) {

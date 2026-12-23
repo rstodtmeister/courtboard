@@ -1,5 +1,12 @@
-import { createId, dataMode, getSupabase, readStore, tournamentSelect, writeStore } from "./dataApiCore";
-import type { Game, Tournament } from "./types";
+import {
+  createId,
+  dataMode,
+  getSupabase,
+  readStore,
+  tournamentSelect,
+  writeStore,
+} from "./dataApiCore";
+import type { Tournament } from "./types";
 
 export async function listTournaments(): Promise<Tournament[]> {
   if (dataMode === "local") {
@@ -18,13 +25,20 @@ export async function listTournaments(): Promise<Tournament[]> {
   return data ?? [];
 }
 
-export async function getTournament(tournamentId?: string): Promise<Tournament> {
+export async function getTournament(
+  tournamentId?: string,
+): Promise<Tournament> {
   if (dataMode === "local") {
     const store = readStore();
-    return store.tournaments.find((item) => item.id === tournamentId) ?? store.tournaments[0];
+    return (
+      store.tournaments.find((item) => item.id === tournamentId) ??
+      store.tournaments[0]
+    );
   }
 
-  const data = tournamentId ? await getTournamentById(tournamentId) : await getPrimaryTournament();
+  const data = tournamentId
+    ? await getTournamentById(tournamentId)
+    : await getPrimaryTournament();
   const { data: games, error: gamesError } = await getSupabase()
     .from("games")
     .select("court")
@@ -34,19 +48,21 @@ export async function getTournament(tournamentId?: string): Promise<Tournament> 
     throw new Error(gamesError.message);
   }
 
-  const gameCourts = games.map((game) => game.court).filter(Boolean) as string[];
+  const gameCourts = games
+    .map((game) => game.court)
+    .filter(Boolean) as string[];
   const courts = [...new Set([...(data.courts ?? []), ...gameCourts])];
   return { ...data, courts };
 }
 
-export async function getPublicTournament(tournamentId?: string): Promise<Tournament> {
+export async function getPublicTournament(
+  tournamentId?: string,
+): Promise<Tournament> {
   if (dataMode === "local") {
     return getTournament(tournamentId);
   }
 
-  let query = getSupabase()
-    .from("public_tournaments")
-    .select(tournamentSelect);
+  let query = getSupabase().from("public_tournaments").select(tournamentSelect);
   query = tournamentId
     ? query.eq("id", tournamentId)
     : query.order("created_at", { ascending: true }).limit(1);
@@ -58,10 +74,15 @@ export async function getPublicTournament(tournamentId?: string): Promise<Tourna
   return data;
 }
 
-export async function createTournament(params: Omit<Tournament, "id">): Promise<Tournament> {
+export async function createTournament(
+  params: Omit<Tournament, "id">,
+): Promise<Tournament> {
   if (dataMode === "local") {
     const store = readStore();
-    const tournament: Tournament = { id: createId("local-tournament"), ...params };
+    const tournament: Tournament = {
+      id: createId("local-tournament"),
+      ...params,
+    };
     writeStore({ ...store, tournaments: [...store.tournaments, tournament] });
     return tournament;
   }
@@ -92,12 +113,16 @@ export async function createTournament(params: Omit<Tournament, "id">): Promise<
   return data;
 }
 
-export async function saveTournament(tournament: Tournament): Promise<Tournament> {
+export async function saveTournament(
+  tournament: Tournament,
+): Promise<Tournament> {
   if (dataMode === "local") {
     const store = readStore();
     writeStore({
       ...store,
-      tournaments: store.tournaments.map((item) => item.id === tournament.id ? tournament : item),
+      tournaments: store.tournaments.map((item) =>
+        item.id === tournament.id ? tournament : item,
+      ),
     });
     return tournament;
   }
@@ -134,25 +159,35 @@ export async function deleteTournament(tournamentId: string): Promise<void> {
     const store = readStore();
     writeStore({
       ...store,
-      tournaments: store.tournaments.filter((tournament) => tournament.id !== tournamentId),
+      tournaments: store.tournaments.filter(
+        (tournament) => tournament.id !== tournamentId,
+      ),
       games: store.games.filter((game) => game.tournament_id !== tournamentId),
       links: store.links.filter((link) => link.tournament_id !== tournamentId),
       admins: store.admins.map((admin) => ({
         ...admin,
-        tournament_ids: admin.tournament_ids.filter((id) => id !== tournamentId),
+        tournament_ids: admin.tournament_ids.filter(
+          (id) => id !== tournamentId,
+        ),
       })),
     });
     return;
   }
 
-  const { error } = await getSupabase()
+  const { data, error } = await getSupabase()
     .from("tournaments")
     .delete()
-    .eq("id", tournamentId);
+    .eq("id", tournamentId)
+    .select("id")
+    .maybeSingle();
 
   if (error) {
     throw new Error(error.message);
   }
+  if (!data)
+    throw new Error(
+      "Turnier nicht gefunden oder keine Berechtigung zum Löschen.",
+    );
 }
 
 export async function getPrimaryTournament(): Promise<Tournament> {

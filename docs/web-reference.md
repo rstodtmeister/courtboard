@@ -46,6 +46,7 @@ python3 scripts/check-web-reference.py --browser --chrome "/Applications/Google 
 Alternativ das zu Playwright gehörige Chromium mit
 `node .local-tools/browser/node_modules/playwright/cli.js install chromium`
 bereitstellen und nur `--browser` verwenden. Diese Variante ist ungeprüft.
+Seit P3 läuft auch der [Turnier- und Zugriffstest](reports/p3-2026-12-23.md).
 Die Browserproben nutzen einen kurzlebigen HTTP-Server auf 127.0.0.1 mit freiem Port,
 eigene Browserkontexte und simulierte Supabase-Antworten. Die Version eines externen
 Chrome kann sich ändern. Für Vergleiche die Version im Bericht festhalten.
@@ -54,7 +55,7 @@ Chrome kann sich ändern. Für Vergleiche die Version im Bericht festhalten.
 
 - Der Runner kopiert den aktuellen Arbeitsstand einmal und erzeugt daraus zwei frische
   Verzeichnisse. Enthalten sind Webquellen, öffentliche Dateien, Tests, Buildkonfiguration,
-  gemeinsam genutzte Funktionen, der Score-Endpunkt und zwei Browser-Skripte.
+  gemeinsam genutzte Funktionen, der Score-Endpunkt und drei Browser-Skripte.
   Neue Quellwurzeln beim Hinzufügen im Runner berücksichtigen.
 - Beide Durchläufe verwenden UTC, den Modus supabase, die Mock-Adresse
   `https://example.supabase.co` und einen synthetischen Schlüssel. Vorhandene

@@ -430,16 +430,13 @@ export function AdminDashboard({ session }: { session: AppSession }) {
       hvv_gender: option.hvv_gender || null,
       tournament_date: option.tournament_date || null,
       location: option.location || null,
-      token_base_url: null,
-      courts: tournament?.courts ?? [],
-      court_streams: tournament?.court_streams ?? {},
     };
 
     if (hvvTournamentSelectionMode === "create" || !tournament) {
       let created: Tournament;
       try {
         setHvvProgressMessage("Turnier wird angelegt.");
-        created = await createTournament(nextTournament);
+        created = await createTournament({ ...nextTournament, token_base_url: null, courts: [], court_streams: {} });
         setTournaments((current) => [...current, created].sort((left, right) => left.name.localeCompare(right.name, "de")));
         setTournament(created);
         setSelectedTournamentId(created.id);

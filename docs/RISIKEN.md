@@ -50,7 +50,9 @@ Rechteprüfungen und nach P4 die Abdeckungsgrenzen erneut bewerten.
 
 ## R4 · Bewerteter P2-Bestand am 22.12.2026
 
-Offen. Maßgebliche Einzelfundstellen sind die [Webliste](../web-admin/quality/reviewed.json)
+Historischer Stand vom 22.12.2026. P3 hat zwei ungenutzte Game-Importe entfernt und
+drei Dateien formatiert. Die verbleibenden 54 Formatabweichungen und 38 Lintbefunde
+sind im [P3-Bericht](reports/p3-2026-12-23.md) eingeordnet. Maßgebliche Einzelfundstellen sind die [Webliste](../web-admin/quality/reviewed.json)
 und die [Deno-Liste](../scripts/quality-deno.py). Die Einträge sind Vergleichswerte,
 keine bestätigten Laufzeitfehler. Bei jeder betroffenen Änderung und bei
 Werkzeugwechsel gelten die [Regeln zur Neubewertung](quality.md).
@@ -86,3 +88,25 @@ Nur feste lokale Dateimuster verwenden. Bei neuem kompatiblen c8 die Auflösung
 erneut prüfen und die Zuordnungsprobe wiederholen. Keine ungeprüfte Erzwingung
 anderer Hauptversionen. Die bislang ungeladenen Module für Eingabehilfen und
 Speicherung priorisiert mit eigenen Fehlerfällen abdecken.
+
+## R6 · P3 vor Veröffentlichung
+
+Stand 23.12.2026. Nur lokal geprüft. Eine Veröffentlichung des Webprojekts allein
+aktiviert weder die [Migration](../supabase/migrations/20261223090000_scope_tournament_access.sql)
+noch die geänderte Edge Function. Vor einem separat beauftragten Rollout
+
+1. Tatsächliche Grants, Rollen und Sitzungsrichtlinien in einer isolierten
+   Supabase-Kopie prüfen. Anzahl und Turnierzuordnung historischer Links,
+   Feldsperren, Spiele und Protokollereignisse mit dem jeweiligen Besitzer
+   abgleichen. Nur Summen protokollieren und inkonsistente Datensätze fachlich
+   klären. Die Migration ändert keine Altzeilen.
+2. Sperrdauer des neuen eindeutigen Index auf game_protocols bewerten und ein
+   passendes Wartungsfenster wählen. Der Fremdschlüssel protocol_event_owner
+   prüft neue Schreibvorgänge sofort. Nach Bereinigung der Altbestände separat
+   mit `ALTER TABLE public.game_protocol_events VALIDATE CONSTRAINT protocol_event_owner`
+   die historischen Zeilen validieren.
+3. Migration, submit-score und Webversion aufeinander abstimmen. A1 und A6 mit
+   echten lokalen Auth-Sitzungen und PostgREST nachprüfen. Bei widerrufenem Link
+   bleiben unbestätigte Entwürfe auf dem ursprünglichen Gerät. Vor einem
+   Linkwechsel mit der Turnierleitung klären, wie die Eingaben übernommen werden.
+   Automatische Übertragung zwischen Links ist nicht vorgesehen.
