@@ -185,3 +185,9 @@ bewerteten Bestandsmeldungen und unabhängiger Gegenprobe. Keine Live-Prüfung.
 [Turnier- und Zugriffstests](../../docs/reports/p3-2026-12-23.md) aufgenommen.
 Erfassung, öffentliche Ansichten, Betrieb und Testseiten aktualisiert. Die
 lokale PGlite-Prüfung mit modellierten Grants belegt keinen Produktionsstand.
+
+## 2026-12-23 · P4
+
+[Mobile Erfassung](../../docs/reports/p4-2026-12-23.md), Konfliktverhalten,
+Teststrategie und Nachweise ergänzt. Browser und PGlite liefen getrennt.
+Ein echter Gerätewechsel gegen Supabase steht aus.

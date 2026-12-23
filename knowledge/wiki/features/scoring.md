@@ -2,7 +2,7 @@
 title: Zuverlässige Ergebniserfassung
 updated: 2026-12-23
 status: source-reviewed
-source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
+source_commit: db3f71eaadadb8d5cd302a450ef0c587c869969e
 ---
 
 # Zuverlässige Ergebniserfassung
@@ -42,6 +42,22 @@ anstehen; Fehler werden erneut versucht. Bis dahin bleibt die Queue blockiert.
 Das kann unbestätigte lokale Änderungen ersetzen; sie werden nicht nachträglich eingemischt.
 Andere blockierte Sitzungen verweisen an die Turnierleitung. Die historische Beschreibung
 von 11.09. beschreibt deshalb nicht den vollständigen heutigen Bedienablauf.
+
+## Offline-Eingabe und Übergabe
+
+Bei ausstehender Übertragung ohne Netz oder nach einem Verbindungsfehler zeigt
+[ScoreSyncStatus](../../../web-admin/src/ScoreSyncStatus.tsx) die lokale Sicherung an.
+Die [Outbox](../../../web-admin/src/scoreOutbox.ts) verwendet beim Wiederholen
+dieselbe Operationskennung. Eine erfolgreich nachgeholte Speicherung der Quittung
+hebt die Fehlersperre nur auf, wenn kein ungesicherter Entwurf verbleibt.
+
+Beim Konfliktabgleich bleibt das Formular bei HTTP 423 gesperrt. HTTP 410 beendet
+die automatischen Abrufe. Ein Stand unterhalb der lokal bestätigten Revision
+wird abgelehnt. Nach erfolgreicher Übernahme erscheint ein Prüfhinweis.
+Die [Erfassungsseite](../../../web-admin/src/ScoreEntryApp.tsx) behandelt das
+Wiederherstellen einer gespeicherten Sitzung als Lesevorgang. Die
+[Sperrbereinigung](../../../supabase/migrations/20261223100000_limit_court_lock_cleanup.sql)
+überspringt andere Spiele ohne Sperrdaten. Siehe [P4](../../../docs/reports/p4-2026-12-23.md).
 
 ## Ablauf eines Ergebnislinks
 

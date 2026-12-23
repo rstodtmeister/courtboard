@@ -14,7 +14,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web-admin"
-BROWSER_TESTS = ("test-score-browser.mjs", "test-score-device-handover.mjs", "test-p3-browser.mjs")
+BROWSER_TESTS = ("test-score-browser.mjs", "test-score-device-handover.mjs", "test-score-conflict-browser.mjs", "test-p3-browser.mjs")
 
 
 def run(args, cwd, env, timeout=180):

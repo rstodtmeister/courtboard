@@ -7,7 +7,7 @@ const entry={games:[game],allTeams:['Ref / Ref2'],link:{id:'link',game_id:null,c
 const commands=[], errors=[], receipts=new Map();
 let owner=null;
 async function device() {
- const context=await browser.newContext();
+ const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await context.route('https://example.supabase.co/**', async route=>{
   const request=route.request(),headers={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
   const reply=(json,status=200)=>route.fulfill({json,status,headers});
@@ -45,6 +45,7 @@ try {
  await page.getByRole('button',{name:'Bob',exact:true}).click();
  await page.getByRole('button',{name:/alle 5 Punkte/}).click();
  await page.locator('.team-point-button').first().waitFor();await saved(page);
+ assert.ok(await page.evaluate(()=>innerWidth<innerHeight && document.documentElement.scrollWidth<=innerWidth),'live screen fits portrait width');
  assert.equal(session().firstServerTeamA,'Alice');assert.equal(session().firstServerTeamB,'Bob');
  assert.equal(session().setScore.A,0,'setup persists before first point');
  // Alternating rally winners exercise service rotation; at five points swap sides.
@@ -62,6 +63,7 @@ try {
  assert.equal(await second.page.evaluate(()=>localStorage.getItem('courtboard.score-entry.handover')),null);
  await second.page.getByRole('button',{name:'Weiter',exact:true}).click();
  await second.page.locator('.team-point-button').first().waitFor();await saved(second.page);
+ assert.ok(await second.page.evaluate(()=>innerWidth<innerHeight && document.documentElement.scrollWidth<=innerWidth),'resumed screen fits portrait width');
  for(const key of ['activeSet','servingTeam','firstServerTeamA','firstServerTeamB','captainTeamA','captainTeamB','leftTeam','setScore','serverIndex','serveCounts','sideChangeAck','timeoutScore','timeoutEndsAt','undo'])assert.deepEqual(session()[key],before[key],key);
  await second.page.getByRole('button',{name:'Beenden',exact:true}).click();await saved(second.page);
  await second.page.getByRole('button',{name:'Letzte Punkteingabe rückgängig'}).click();

@@ -30,3 +30,10 @@ P1-Regression dokumentiert. [Offene Befunde](RISIKEN.md) einzeln weiterverfolgen
 Auf Basis von `46a42cf` den Import und die Rückmeldung bei abgewiesenen Änderungen
 korrigiert. Rechte, Archivzuordnung und Linkablauf abgesichert. [P3-Bericht](reports/p3-2026-12-23.md)
 mit Browser- und SQL-Nachweisen und [offene Betriebsfragen](RISIKEN.md). Kein Deployment.
+
+## 23.12.2026 · P4 Mobile Erfassung
+
+Gerätesperre und Offline-Status sichtbar gemacht. Ungewollte Schreibvorgänge nach
+Konflikten und bei der Sperrbereinigung korrigiert. Die Outbox erholt sich nach
+vorübergehendem Fehler beim Speichern einer Quittung. [P4-Bericht](reports/p4-2026-12-23.md)
+mit lokalen Prüfergebnissen und offenen Integrationstests.

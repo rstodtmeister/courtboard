@@ -45,6 +45,7 @@ Jedes Paket braucht einen eigenen Auftrag. Der Hauptagent koordiniert nach den
    beschriebene Browseroption nutzen. Gezielt bei bereits eingerichteten Abhängigkeiten
    mit `npm --prefix web-admin run test:score` beginnen.
 3. Für A1 und A6 die [P3-Prüfungen](reports/p3-2026-12-23.md) im Browser und mit PGlite ausführen.
+   Für A2 bis A4 die [P4-Fälle](reports/p4-2026-12-23.md) im selben Lauf einschließen.
 4. Die [P2-Prüfungen](quality.md) für Web und Edge Functions ausführen. Bei Regeländerungen
    zusätzlich die Gegenproben und die betroffenen Regressionen prüfen.
 5. Für Rechte und Synchronisation die [SQL- und Integrationsprüfungen](../knowledge/wiki/testing/strategy.md)

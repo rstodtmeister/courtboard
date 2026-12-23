@@ -2,15 +2,23 @@
 title: Testnachweise
 updated: 2026-12-23
 status: historical-report
-source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
+source_commit: db3f71eaadadb8d5cd302a450ef0c587c869969e
 ---
 
 # Testnachweise
 
+## 23.12.2026 · P4
+
+[Prüfbericht zu A2 bis A4](../../../docs/reports/p4-2026-12-23.md) auf Basis von
+`db3f71e` plus lokalen Änderungen. Chrome mit Touch-Emulation und simuliertem
+Transport bestätigte Punktkorrektur, Offline-Wiederholung und Konfliktabgleich.
+Die zehn SQL-Suiten bestanden getrennt in PGlite. Docker war nicht erreichbar.
+Die Kombination aus Browser, Edge Function und echter Supabase-Instanz bleibt offen.
+
 ## 23.12.2026 · P3
 
-[Prüfbericht zu A1 und A6](../../../docs/reports/p3-2026-12-23.md) auf Basis des
-Quellen-Commits plus lokalen Änderungen. Die Browserproben mit simuliertem
+[Prüfbericht zu A1 und A6](../../../docs/reports/p3-2026-12-23.md) auf Basis von
+`46a42cf` plus lokalen Änderungen. Die Browserproben mit simuliertem
 Supabase und die neun SQL-Dateien unter PGlite bestanden. Der Status einer
 gehosteten Instanz wurde nicht geprüft.
 

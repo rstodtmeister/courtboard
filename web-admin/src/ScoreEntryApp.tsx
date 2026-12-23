@@ -53,6 +53,7 @@ function ScoreEntryContent({ token }: { token: string }) {
   const [timeoutRemaining, setTimeoutRemaining] = useState(0);
   const [timeoutEndsAt, setTimeoutEndsAt] = useState<number | null>(null);
   const lastSessionSave = useRef("");
+  const restoredDraft = useRef<GameDraft | null>(null);
   const [error, setError] = useState("");
   const [lockedMessage, setLockedMessage] = useState("");
   const [liveError, setLiveError] = useState("");
@@ -238,6 +239,11 @@ function ScoreEntryContent({ token }: { token: string }) {
     try {
       const snapshot = { ...draft, score_entry_state: serializeScoreSession(state) };
       const key = JSON.stringify(snapshot);
+      // Restoring a saved session may normalize optional fields or an elapsed
+      // timeout. This render is a read, not a new referee action.
+      const restoring = restoredDraft.current === draft;
+      restoredDraft.current = null;
+      if (restoring) lastSessionSave.current = key;
       if (lastSessionSave.current === key) return;
       lastSessionSave.current = key;
       void persistLiveDraft(snapshot).then(saved => {
@@ -327,6 +333,7 @@ function ScoreEntryContent({ token }: { token: string }) {
     if (!state) {
       return;
     }
+    restoredDraft.current = state.draft.score_entry_state ? state.draft : null;
     setSelectedGameId(state.gameId);
     setDraft(state.draft);
     setWorkflowStep(state.workflowStep);

@@ -2,7 +2,7 @@
 title: Teststrategie und Abdeckung
 updated: 2026-12-23
 status: source-reviewed
-source_commit: 46a42cfee4dfe470ed82fd12e382b6bf99bafd79
+source_commit: db3f71eaadadb8d5cd302a450ef0c587c869969e
 ---
 
 # Teststrategie und Abdeckung
@@ -40,11 +40,14 @@ beschreibt die optionale Browserprüfung für Erfassung und Gerätewechsel.
 
 Für [P3](../../../docs/reports/p3-2026-12-23.md) enthält der Referenzlauf mit
 `--browser` zusätzlich den [Turnier- und Zugriffstest](../../../scripts/test-p3-browser.mjs).
+[P4](../../../docs/reports/p4-2026-12-23.md) ergänzt den
+[Konflikttest](../../../scripts/test-score-conflict-browser.mjs). Insbesondere
+bei Wiederaufnahme und nach Sperrfreigabe die Anzahl der Schreibversuche prüfen.
 Der [lokale SQL-Runner](../../../scripts/p3-sql.mjs) führt mit PGlite alle SQL-Dateien
-einschließlich [P3](../../../supabase/tests/p3_access.sql) aus. Auth, Storage und
+einschließlich [P3](../../../supabase/tests/p3_access.sql) und [P4](../../../supabase/tests/p4_mobile_score.sql) aus. Auth, Storage und
 historische Grants sind modelliert. Der Scheduler und die pgcrypto-Erweiterung fehlen.
 
-Für den vollständigen Lauf der neun SQL-Dateien eine eigene, vollständig migrierte lokale Supabase-Instanz
+Für den vollständigen Lauf der zehn SQL-Dateien eine eigene, vollständig migrierte lokale Supabase-Instanz
 mit [PostgreSQL 17](../../../supabase/config.toml) und synthetischen Daten bereitstellen.
 Die [Worker-Migration](../../../supabase/migrations/20260910153000_schedule_hvv_delivery.sql)
 setzt pg_cron, pg_net und für den Worker Vault voraus. Keine echten Worker-Zugangsdaten setzen.

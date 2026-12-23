@@ -7,23 +7,39 @@ const waitForSaved = page => page.waitForFunction(() => {
  const record = key && JSON.parse(localStorage.getItem(key));
  return record && !record.pending.length && !record.blocked;
 });
-const context = await browser.newContext();
-const game={id:'11111111-1111-4111-8111-111111111111',tournament_id:'22222222-2222-4222-8222-222222222222',number:'1',court:'1',team_a:'Alpha / Alice',team_b:'Beta / Bob',referee:'Ref / Ref2',game_rating:'Normal',set1_team_a:'0',set1_team_b:'0',set2_team_a:'',set2_team_b:'',set3_team_a:'',set3_team_b:'',point_history:'[]',completed:false,score_revision:0};
+const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+const game={id:'11111111-1111-4111-8111-111111111111',tournament_id:'22222222-2222-4222-8222-222222222222',number:'1',court:'1',team_a:'Alpha / Alice',team_b:'Beta / Bob',referee:'',game_rating:'Normal',set1_team_a:'0',set1_team_b:'0',set2_team_a:'',set2_team_b:'',set3_team_a:'',set3_team_b:'',point_history:'[]',completed:false,score_revision:0};
 const entry={games:[game],allTeams:['Ref / Ref2'],link:{id:'link',game_id:game.id,court:null,expires_at:null,used_at:null}};
-const commands=[];let rejectWrites=false;
+const otherGame={...game,id:'33333333-3333-4333-8333-333333333333',number:'2',court:'2'};
+const untouched=structuredClone(otherGame);
+const games=new Map([[game.id,game],[otherGame.id,otherGame]]);
+const commands=[],attempts=[],receipts=new Map();
+let dropNextAck=false;
 await context.route('https://example.supabase.co/**',async route=>{
  const request=route.request(); const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*'};
  if(request.method()==='OPTIONS')return route.fulfill({status:200,headers});
- if(request.method()==='GET')return route.fulfill({json:entry,headers});
+ if(request.method()==='GET'){
+  assert.equal(new URL(request.url()).searchParams.get('token'),'browser-test');
+  return route.fulfill({json:entry,headers});
+ }
  const body=request.postDataJSON();
  if(body.action)return route.fulfill({json:body.action==='sync-status'?{status:'not_configured'}:{ok:true},headers});
+ const target=games.get(body.gameId);
+ assert.equal(target,game,'game 2 must never receive a write');
+ assert.equal(body.token,'browser-test');
+ assert.ok(body.operationId);
+ attempts.push(body);
+ if(receipts.has(body.operationId))return route.fulfill({json:receipts.get(body.operationId),headers});
+ assert.equal(body.baseRevision,target.score_revision);
  commands.push(body);
- if(rejectWrites)return route.abort('failed');
- const delta=body.historyDelta,history=JSON.parse(game.point_history||'[]');
- game.point_history=JSON.stringify([...history.slice(delta.drop,delta.drop+delta.keep),...delta.append]);
- for(let set=1;set<=3;set++)for(const team of ['A','B'])game[`set${set}_team_${team.toLowerCase()}`]=body[`set${set}Team${team}`];
- game.score_entry_state=body.scoreEntryState;game.referee=body.referee;game.completed=body.completed;game.score_revision=body.baseRevision+1;
- return route.fulfill({json:{ok:true,operationId:body.operationId,revision:game.score_revision,completed:body.completed},headers});
+ const delta=body.historyDelta,history=JSON.parse(target.point_history||'[]');
+ target.point_history=JSON.stringify([...history.slice(delta.drop,delta.drop+delta.keep),...delta.append]);
+ for(let set=1;set<=3;set++)for(const team of ['A','B'])target[`set${set}_team_${team.toLowerCase()}`]=body[`set${set}Team${team}`];
+ target.score_entry_state=body.scoreEntryState;target.referee=body.referee;target.completed=body.completed;target.score_revision=body.baseRevision+1;
+ const ack={ok:true,operationId:body.operationId,revision:target.score_revision,completed:body.completed};
+ receipts.set(body.operationId,ack);
+ if(dropNextAck){dropNextAck=false;return route.abort('failed')}
+ return route.fulfill({json:ack,headers});
 });
 try{
  const page=await context.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -32,15 +48,44 @@ try{
  await page.evaluate(()=>navigator.serviceWorker.ready);
  const cacheFiles=await page.evaluate(async()=>{const cache=await caches.open((await caches.keys()).find(key=>key.startsWith('courtboard-score-')));return(await cache.keys()).map(r=>r.url)});
  assert.ok(cacheFiles.some(url=>url.includes('ScoreEntryApp')));assert.ok(!cacheFiles.some(url=>url.includes('pdfExport')||url.includes('AdminDashboard')));
- // Seed only the serve setup to exercise real point controls and browser persistence.
- await page.evaluate(id=>{
- const record=JSON.parse(localStorage.getItem('courtboard.outbox.v2.'+id));
- localStorage.setItem('courtboard.score-entry.browser-test',JSON.stringify({gameId:id,draft:record.acknowledged,workflowStep:'live',serverSetupStep:'side-change',activeSet:1,servingTeam:'A',firstServerTeamA:'Alpha',firstServerTeamB:'Beta',captainTeamA:'Alpha',captainTeamB:'Beta',sideChangeInterval:7,leftTeam:'A',setScore:{A:0,B:0},serverIndex:{A:0,B:0},serveCounts:{A:0,B:0},pointHistory:[]}));
- },game.id);
- await page.reload();await page.getByRole('button',{name:'Letzte Eingabe fortsetzen'}).click();
+ // Enter through the QR target and use the real setup flow, including referee selection.
+ const info=page.getByRole('region',{name:'Spielinformationen'});
+ await info.waitFor();
+ assert.deepEqual((await info.locator('strong').allTextContents()).slice(0,2),['1','1']);
+ assert.match(await info.innerText(),/Alpha/);
+ assert.match(await info.innerText(),/Beta/);
+ await page.getByLabel('Schiedsgericht').selectOption('Ref / Ref2');
+ for(const name of ['Weiter','Alpha','Beta','Alpha / Alice','Alpha','Beta']){
+  await page.getByRole('button',{name,exact:true}).tap();
+ }
+ await page.getByRole('button',{name:/alle 7 Punkte/}).tap();
+ const alpha=page.locator('.team-point-button').first();
+ await alpha.waitFor();
  await waitForSaved(page);
+ assert.equal(game.referee,'Ref / Ref2');
+ assert.deepEqual(await page.locator('.live-score').allTextContents(),['0','0']);
+ assert.ok(await page.evaluate(()=>innerWidth<innerHeight && document.documentElement.scrollWidth<=innerWidth),'portrait layout fits');
+ await alpha.tap();
+ await page.waitForFunction(()=>document.querySelector('.live-score')?.textContent==='1');
+ await waitForSaved(page);
+ assert.deepEqual(JSON.parse(game.point_history),[{set:1,team:'A',scoreA:1,scoreB:0}]);
+ await page.getByRole('button',{name:'Letzte Punkteingabe rückgängig'}).tap();
+ await page.waitForFunction(()=>document.querySelector('.live-score')?.textContent==='0');
+ await waitForSaved(page);
+ assert.deepEqual(await page.locator('.live-score').allTextContents(),['0','0']);
+ assert.deepEqual([game.set1_team_a,game.set1_team_b],['0','0']);
+ assert.deepEqual(JSON.parse(game.point_history),[]);
+ assert.deepEqual(otherGame,untouched);
  assert.equal(await page.getByText('Speicherstatus',{exact:true}).count(),0);
  assert.equal(await page.locator('.score-sync-notice').count(),0);
+ const pending=page.locator('.score-pending-notice').filter({hasText:/lokal gespeichert/i});
+ const checkPending=async()=>{
+  await pending.waitFor({state:'visible',timeout:5000});
+  const box=await pending.boundingBox();
+  assert.ok(box && box.x>=0 && box.y>=0 && box.x+box.width<=390 && box.y+box.height<=844,
+   'pending notice must fit the portrait viewport: '+JSON.stringify(box));
+ };
+ assert.equal(await pending.count(),0);
  const initialCommands=commands.length;const initialRevision=game.score_revision;
  const second=await context.newPage();await second.goto(page.url());await second.getByText(/bereits in einem anderen Tab/).waitFor();await second.close();
  await context.setOffline(true);
@@ -54,11 +99,25 @@ try{
  assert.equal(await page.locator('.score-sync-notice').count(),0);
  const before=await page.evaluate(id=>JSON.parse(localStorage.getItem('courtboard.outbox.v2.'+id)),game.id);
  assert.equal(before.pending.at(-1).draft.set1_team_a,'1');
+ await checkPending();
  await page.reload({waitUntil:'domcontentloaded'});
  await page.getByRole('button',{name:'Letzte Eingabe fortsetzen'}).click();
  assert.equal(await page.locator('.live-score').first().textContent(),'1');
+ await checkPending();
+ // Lose only the response after the mock server has committed the first point.
+ assert.equal(game.score_revision,initialRevision);
+ assert.deepEqual(JSON.parse(game.point_history),[]);
+ const priorAttempts=attempts.length;
+ dropNextAck=true;
  await context.setOffline(false);
  await waitForSaved(page);
+ await pending.waitFor({state:'hidden',timeout:5000});
+ const sent=attempts.slice(priorAttempts);
+ assert.equal(sent.length,4);
+ assert.equal(sent[0].operationId,before.pending[0].id);
+ assert.deepEqual(sent[0],sent[1],'retry must preserve the complete operation');
+ assert.equal(game.score_revision,initialRevision+3);
+ assert.deepEqual(JSON.parse(game.point_history),[{set:1,team:'A',scoreA:1,scoreB:0}]);
  const scores=commands.slice(initialCommands).map(command=>command.set1TeamA);assert.deepEqual(scores,['1','2','1']);
  assert.deepEqual(commands.slice(initialCommands).map(command=>command.baseRevision),[initialRevision,initialRevision+1,initialRevision+2]);
  // A final result stays pending through offline reload until its server receipt arrives.
@@ -84,5 +143,5 @@ try{
  assert.equal(await page.getByRole('button',{name:'Nächstes Spiel laden',exact:true}).count(),0);
  assert.equal(commands.at(-1).completed,true);
  assert.equal(errors.length,0,errors.join('\n'));
- console.log(JSON.stringify({passed:true,checks:['exclusive scoring tab','offline point/point/undo','offline shell reload','restored visible score','ordered reconnect with revisions','no admin/PDF precache','offline final result confirmed only after reconnect'],commands:commands.length}));
+ console.log(JSON.stringify({passed:true,checks:['portrait referee choice and point undo','pending indicator before and after reload','one effect after lost response','exclusive scoring tab','offline point/point/undo','offline shell reload','restored visible score','ordered reconnect with revisions','no admin/PDF precache','offline final result confirmed only after reconnect'],commands:commands.length}));
 }finally{await browser.close()}

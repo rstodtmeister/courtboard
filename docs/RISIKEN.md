@@ -1,11 +1,17 @@
 # BeachGameAPP · Risiken und Entscheidungen
 
-Stand 22.12.2026. Die Risiken sind Prüfhypothesen für die [Arbeitspakete](PROJEKT.md).
+Stand 23.12.2026. Die Risiken sind Prüfhypothesen für die [Arbeitspakete](PROJEKT.md).
 Lokale Laufzeitbefunde stehen im [P1-Bericht](reports/web-reference-2026-12-22.md).
 
 ## R1 · Doppelzählung und Datenverlust
 
-Offen für P4. Bei Antwortverlust oder Gerätewechsel kann der sichtbare Entwurf vom
+[P4](reports/p4-2026-12-23.md) belegt die einmalige Wirkung im simulierten
+Browserablauf und separat in SQL. Für P5 bleiben echte Parallelzugriffe und der
+durchgängige Abgleich offen. Bei Konflikten ersetzt der Serverstand unbestätigte
+lokale Änderungen. Vor dem Gerätewechsel Bestätigung abwarten. Bei einem
+Speicherfehler die Seite offen lassen und die Turnierleitung hinzuziehen.
+
+Bei Antwortverlust oder Gerätewechsel kann der sichtbare Entwurf vom
 Serverstand abweichen. Bei unklarem Ausgang zuerst Revision und Operation abgleichen.
 Ausstehende Eingaben erhalten, Konflikte sichtbar machen und eine Wiederholung derselben
 Operation auf einmalige Wirkung prüfen. Bei bestätigter Speicherung und Anzeigefehler
@@ -45,8 +51,9 @@ Bei neuen Anforderungen an einen vollständig netzunabhängigen Turnierbetrieb d
 ## E2 · Qualität schrittweise absichern
 
 Am 22.12.2026 für R2 und R3 lokal umgesetzt. Die erste verifizierte Score-Messung liefert
-Untergrenzen je Modul. Vollständige Rollenprüfungen stehen noch aus. Nach P3 die
-Rechteprüfungen und nach P4 die Abdeckungsgrenzen erneut bewerten.
+Untergrenzen je Modul. Vollständige Rollenprüfungen stehen noch aus. P4 behält die
+Untergrenzen bei. Die Neuformatierung der Outbox verändert die Zahl der gezählten
+Zeilen. Vor einer Anhebung stabile Messungen vergleichen.
 
 ## R4 · Bewerteter P2-Bestand am 22.12.2026
 

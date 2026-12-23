@@ -431,6 +431,15 @@ export async function loadScoreConflict(
     `submit-score?token=${encodeURIComponent(record.token)}&deviceId=${encodeURIComponent(record.deviceId)}`,
     { method: "GET", signal: AbortSignal.timeout(12_000) },
   );
+  if (error?.context instanceof Response) {
+    if (error.context.status === 410)
+      throw new ScoreTransportError(expiredLinkMessage, true);
+    if (error.context.status === 423)
+      throw new ScoreTransportError(
+        "Die Eingabe für dieses Gerät ist gesperrt. Bitte mit der Turnierleitung abgleichen.",
+        false,
+      );
+  }
   if (error || !data)
     throw new Error(
       await supabaseFunctionErrorMessage(

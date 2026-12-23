@@ -9,7 +9,7 @@ function setup(shared) {
  const map=shared??new Map(); let counter=0;
  const state={online:true,calls:[],failStorage:false};
  const storage={get length(){return map.size},key:i=>[...map.keys()][i],getItem:k=>map.get(k)??null,setItem:(k,v)=>{if(state.failStorage)throw Error('quota');map.set(k,v)}};
- const box=createScoreOutbox({storage,uuid:()=>`op-${++counter}`,online:()=>state.online,send:(record,command)=>new Promise((resolve,reject)=>state.calls.push({command,resolve:()=>resolve({ok:true,operationId:command.operationId,revision:command.baseRevision+1,completed:command.completed}),reject}))});
+ const box=createScoreOutbox({storage,uuid:()=>`op-${++counter}`,online:()=>state.online,send:(record,command)=>new Promise((resolve,reject)=>state.calls.push({command,resolve:(overrides={})=>resolve({ok:true,operationId:command.operationId,revision:command.baseRevision+1,completed:command.completed,...overrides}),reject}))});
  box.start(); const game={id:'g',score_revision:0};box.initialize('token',game,{games:[game]},'device',draft(0));
  return {box,state,map};
 }
@@ -142,4 +142,160 @@ test('automatic recovery recognizes typed and older persisted revision conflicts
    assert.equal(box.read('g').blockedCode,code);
   } finally {box.stop()}
  }
+});
+
+test('retry clears a transient receipt storage failure without losing later points', async () => {
+  const { box, state } = setup();
+  try {
+    await box.enqueue('g', draft(1));
+    await box.enqueue('g', draft(2));
+    state.failStorage = true;
+    state.calls[0].resolve();
+    await flush();
+    assert.equal(box.status('g').storageFailure, true);
+    assert.equal(box.status('g').pending, 2);
+    state.failStorage = false;
+    box.retry();
+    assert.deepEqual(state.calls[1].command, state.calls[0].command);
+    const updates = [];
+    const unsubscribe = box.subscribe(() => updates.push(box.status('g')));
+    state.calls[1].resolve();
+    await flush();
+    assert.equal(updates.at(-1).pending, 1);
+    assert.equal(state.calls[2].command.baseRevision, 1);
+    state.calls[2].resolve();
+    await flush();
+    unsubscribe();
+    const final = updates.at(-1);
+    assert.equal(final.pending, 0);
+    assert.equal(final.saving, false);
+    assert.equal(final.offline, false);
+    assert.equal(final.storageFailure, false);
+    await box.enqueue('g', draft(3));
+    assert.equal(state.calls[3].command.baseRevision, 2);
+  } finally { box.stop(); }
+});
+
+test('receipt of an older point does not clear a newer unsaved draft', async () => {
+  const { box, state } = setup();
+  try {
+    await box.enqueue('g', draft(1));
+    state.failStorage = true;
+    await assert.rejects(box.enqueue('g', draft(2)));
+    state.failStorage = false;
+    state.calls[0].resolve();
+    await flush();
+    assert.equal(box.status('g').storageFailure, true);
+    assert.deepEqual(JSON.parse(box.export('g')).unsavedDraft, draft(2));
+    await box.resumeStorage('g');
+    assert.equal(state.calls[1].command.baseRevision, 1);
+    assert.equal(state.calls[1].command.set1TeamA, '2');
+  } finally { box.stop(); }
+});
+
+test('automatic retry keeps the original operation and notifies only active listeners', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { box, state } = setup();
+  try {
+    let events = 0;
+    const unsubscribe = box.subscribe(() => events++);
+    await box.enqueue('g', draft(1));
+    state.calls[0].reject(Error('response lost'));
+    await flush();
+    assert.ok(events > 0);
+    unsubscribe();
+    const previous = events;
+    t.mock.timers.tick(1000);
+    assert.deepEqual(state.calls[1].command, state.calls[0].command);
+    state.calls[1].resolve();
+    await flush();
+    assert.equal(box.status('g').pending, 0);
+    assert.equal(events, previous);
+  } finally { box.stop(); }
+});
+
+test('wrong receipt keeps the journal and rejects both waiting completions', async () => {
+  const { box, state } = setup();
+  try {
+    const first = box.enqueue('g', draft(1, true));
+    const repeated = box.enqueue('g', draft(1, true));
+    await assert.rejects(box.enqueue('g', draft(2)), /Spielabschluss/);
+    assert.equal(state.calls.length, 1);
+    state.calls[0].resolve({ operationId: 'other' });
+    await Promise.all([first, repeated].map(p => assert.rejects(p, /Serverbestätigung/)));
+    assert.equal(box.status('g').pending, 1);
+    await assert.rejects(box.enqueue('g', draft(1)), /Serverbestätigung/);
+  } finally { box.stop(); }
+});
+
+test('offline reload prioritizes pending work for the same court link only', async () => {
+  const { box, state, map } = setup();
+  state.online = false;
+  await box.enqueue('g', draft(1));
+  box.stop();
+  const next = setup(map).box;
+  try {
+    const other = { id: 'other', score_revision: 0 };
+    next.initialize('token', other, { games: [other] }, 'device', draft(0));
+    assert.equal(next.cached('token').game.id, 'g');
+    assert.equal(next.cached('unknown'), null);
+    assert.deepEqual(next.latest('g'), draft(1));
+    assert.throws(() => next.initialize('token', {id:'unversioned'}, {}, 'device', draft(0)), /Server/);
+    await assert.rejects(next.enqueue('unknown', draft(1)), /geladen/);
+  } finally { next.stop(); }
+  await assert.rejects(next.enqueue('g', draft(1)), /nicht aktiv/);
+});
+
+test('full offline queue retains every pending operation and the overflow draft', async () => {
+  const { box, state, map } = setup();
+  try {
+    state.online = false;
+    const key = [...map.keys()][0];
+    const record = box.read('g');
+    record.pending = Array.from({ length: 250 }, (_, i) => ({ id: 'old-' + i, draft: draft(i % 2) }));
+    map.set(key, JSON.stringify(record));
+    await assert.rejects(box.enqueue('g', draft(2)), /Warteschlange voll/);
+    await box.resumeStorage('g');
+    assert.deepEqual(box.read('g').pending, record.pending);
+    assert.deepEqual(JSON.parse(box.export('g')).unsavedDraft, draft(2));
+    assert.equal(state.calls.length, 0);
+  } finally { box.stop(); }
+});
+
+test('a command that cannot be frozen stays local until storage recovers', async () => {
+  const { box, state } = setup();
+  try {
+    state.online = false;
+    await box.enqueue('g', draft(1));
+    state.online = true;
+    state.failStorage = true;
+    box.retry();
+    assert.equal(box.status('g').storageFailure, true);
+    assert.equal(state.calls.length, 0);
+    state.failStorage = false;
+    await box.resumeStorage('g');
+    assert.equal(state.calls.length, 1);
+    state.calls[0].resolve();
+    await flush();
+    assert.equal(box.status('g').pending, 0);
+    assert.equal(box.status('g').storageFailure, false);
+  } finally { box.stop(); }
+});
+
+test('a stale server snapshot cannot erase a newer blocked journal', async () => {
+  const { box, state } = setup();
+  try {
+    await box.enqueue('g', draft(1));
+    state.calls[0].resolve();
+    await flush();
+    await box.enqueue('g', draft(2));
+    state.calls[1].reject(new ScoreTransportError('revision conflict', true, 'revision_conflict'));
+    await flush();
+    const before = box.read('g');
+    assert.equal(before.revision, 1);
+    assert.equal(before.pending.length, 1);
+    const stale = { id: 'g', score_revision: 0 };
+    assert.throws(() => box.adoptServer('g', stale, { games: [stale] }, draft(0)), /Serverstand/);
+    assert.deepEqual(box.read('g'), before);
+  } finally { box.stop(); }
 });
